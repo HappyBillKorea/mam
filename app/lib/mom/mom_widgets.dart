@@ -66,7 +66,7 @@ class SpeakButton extends StatelessWidget {
 }
 
 class BigButton extends StatelessWidget {
-  const new(this.label, {required this.onTap, this.icon, this.color = C.blue, this.outlined = false, super.key});
+  const new(this.label, {required this.onTap, this.icon, this.color = C.ink, this.outlined = false, super.key});
   final String label;
   final VoidCallback? onTap;
   final IconData? icon;
@@ -81,8 +81,8 @@ class BigButton extends StatelessWidget {
       child: Material(
         color: outlined ? Colors.white : color,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: outlined ? const BorderSide(color: Color(0xFF6C7D89), width: 2) : BorderSide.none,
+          borderRadius: BorderRadius.circular(20),
+          side: outlined ? const BorderSide(color: Color(0xFF8C8172), width: 2) : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -127,7 +127,7 @@ class ScheduleCard extends StatelessWidget {
       button: true,
       child: Material(
         color: isDone ? C.greenSoft : Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        shape: cardShape,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -135,7 +135,7 @@ class ScheduleCard extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Row(
               children: [
-                Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.green : C.blue),
+                Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.green : C.accent),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -144,7 +144,7 @@ class ScheduleCard extends StatelessWidget {
                       if (label != null)
                         Text(
                           label!,
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.blue),
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.accent),
                         ),
                       Text(
                         sayTime(s.time),
@@ -174,7 +174,7 @@ class Flowers extends StatelessWidget {
   const new(this.count, {this.size = 34, super.key});
   final int count;
   final double size;
-  static const List<Color> _colors = [C.red, Color(0xFFD9822B), C.plum, C.blue];
+  static const List<Color> _colors = [C.red, Color(0xFFC98A3C), C.plum, C.accent];
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(

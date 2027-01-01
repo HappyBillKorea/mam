@@ -65,7 +65,7 @@ class DayView extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 '앱 사용 ${day.count('open')}번 · 놀이 ${day.count('game')}번 · 사진 보기 ${day.count('photo')}번',
-                style: const TextStyle(fontSize: 17, color: Color(0xFFD3DEE5)),
+                style: const TextStyle(fontSize: 17, color: Color(0xFFDDD3C5)),
               ),
             ],
           ),
@@ -141,7 +141,11 @@ class _Item extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: C.line),
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Row(
         children: [
           Icon(iconOf(s.icon), size: 34, color: color),

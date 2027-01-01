@@ -6,62 +6,166 @@ import 'package:mam/app/app_cubit.dart';
 import 'package:mam/core/api.dart';
 import 'package:mam/core/session.dart';
 import 'package:mam/core/theme.dart';
+import 'package:mam/core/time.dart';
 import 'package:mam/mom/mom_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StartPage extends StatelessWidget {
-  const new({super.key});
+  const StartPage({super.key});
 
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Centered(
-        width: 520,
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Icon(Icons.local_florist, size: 72, color: C.red),
-                const SizedBox(height: 10),
-                const Text(
-                  '엄마의 하루',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 42, fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  '이 기기는 누가 쓰나요?',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w500),
-                ),
-                const SizedBox(height: 36),
-                BigButton(
-                  '보호자가 써요',
-                  icon: Icons.family_restroom,
-                  onTap: () => unawaited(go(context, const AccountPage())),
-                ),
-                const SizedBox(height: 14),
-                BigButton(
-                  '엄마가 써요',
-                  icon: Icons.local_florist,
-                  color: C.green,
-                  onTap: () => unawaited(go(context, const PairPage())),
-                ),
-                const SizedBox(height: 20),
-                const Text(
-                  '보호자 기기에서 먼저 시작하세요.\n거기서 받은 연결번호로 엄마 기기를 이어요.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 17, height: 1.6, color: C.soft),
-                ),
-              ],
+        child: LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: (box.maxHeight - 40).clamp(0, double.infinity)),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            '엄마의 하루',
+                            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.8),
+                          ),
+                          Spacer(),
+                          Text('함께 챙기는 하루', style: TextStyle(fontSize: 15, color: C.soft)),
+                        ],
+                      ),
+                      SizedBox(height: 16),
+                      _Hero(),
+                      SizedBox(height: 30),
+                      Text(
+                        '잊지 않게,',
+                        style: TextStyle(fontSize: 34, height: 1.3, fontWeight: FontWeight.w800, letterSpacing: -1),
+                      ),
+                      Text(
+                        '매일 함께해요.',
+                        style: TextStyle(
+                          fontSize: 34,
+                          height: 1.3,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: -1,
+                          color: C.accent,
+                        ),
+                      ),
+                      SizedBox(height: 14),
+                      WordText(
+                        '보호자가 먼저 시작하고, 거기서 받은 연결번호로 엄마 기기를 이어 주세요.',
+                        style: TextStyle(fontSize: 18, height: 1.6, color: C.soft),
+                      ),
+                      SizedBox(height: 28),
+                    ],
+                  ),
+                  Column(
+                    children: [
+                      BigButton('보호자가 써요', onTap: () => unawaited(go(context, const AccountPage()))),
+                      const SizedBox(height: 12),
+                      BigButton('엄마가 써요', outlined: true, onTap: () => unawaited(go(context, const PairPage()))),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
       ),
     ),
   );
+}
+
+/// 오늘 날짜의 일력과 꽃. 이 앱이 하는 일을 한눈에 보여 준다.
+class _Hero extends StatelessWidget {
+  const _Hero();
+
+  @override
+  Widget build(BuildContext context) {
+    final k = nowKst();
+    final w = weekdayOf(dateKey(k));
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: SizedBox(
+          height: 220,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFE9D3B6), Color(0xFFC79B70)],
+                  ),
+                ),
+              ),
+              const Align(
+                alignment: Alignment.bottomCenter,
+                child: ColoredBox(
+                  color: Color(0xFF8A5D3B),
+                  child: SizedBox(height: 46, width: double.infinity),
+                ),
+              ),
+              const Positioned(left: 22, bottom: 30, child: Icon(Icons.local_florist, size: 92, color: C.red)),
+              const Positioned(right: 22, bottom: 30, child: Icon(Icons.local_cafe, size: 66, color: C.ground)),
+              Align(
+                alignment: const Alignment(0.12, 0.2),
+                child: Container(
+                  width: 128,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: const [BoxShadow(color: Color(0x4024201C), blurRadius: 16, offset: Offset(0, 6))],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        color: C.ink,
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Text(
+                          '${k.month}월',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      Text(
+                        '${k.day}',
+                        style: const TextStyle(
+                          fontSize: 72,
+                          height: 1.15,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -3,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Text(
+                          '${weekdays[w]}요일',
+                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: C.accent),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class AccountPage extends StatefulWidget {

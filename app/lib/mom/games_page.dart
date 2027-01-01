@@ -15,7 +15,7 @@ class GamesPage extends StatelessWidget {
   const new({super.key});
 
   static const Map<Game, (IconData, Color)> _look = {
-    Game.schedule: (Icons.event_available, C.blue),
+    Game.schedule: (Icons.event_available, C.ink),
     Game.date: (Icons.calendar_today, C.red),
     Game.money: (Icons.payments, C.green),
     Game.math: (Icons.calculate, C.plum),
@@ -180,7 +180,7 @@ class _PlayPageState extends State<PlayPage> {
               children: [
                 const Text(
                   '함께 기억해 봐요',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.blue),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.accent),
                 ),
                 const SizedBox(height: 18),
                 ScheduleFace(_learn[_learned]),
@@ -262,7 +262,7 @@ class _Progress extends StatelessWidget {
           for (var i = 0; i < total; i++)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: Icon(Icons.local_florist, size: 36, color: i < done ? C.red : const Color(0xFFB4C2CA)),
+              child: Icon(Icons.local_florist, size: 36, color: i < done ? C.red : const Color(0xFFD3CABB)),
             ),
         ],
       ),
@@ -285,7 +285,11 @@ class _Dots extends StatelessWidget {
             flex: n < 3 ? 3 : n,
             child: Container(
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: C.line),
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Wrap(
                 spacing: 6,
                 runSpacing: 6,
@@ -295,7 +299,7 @@ class _Dots extends StatelessWidget {
                       width: 30,
                       height: 30,
                       decoration: BoxDecoration(
-                        color: i == 0 ? C.red : const Color(0xFFD9822B),
+                        color: i == 0 ? C.red : const Color(0xFFC98A3C),
                         shape: BoxShape.circle,
                       ),
                     ),

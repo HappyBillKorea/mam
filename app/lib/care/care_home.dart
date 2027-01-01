@@ -159,7 +159,7 @@ class _HistoryTab extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              shape: cardShape,
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DayPage(d.date))),

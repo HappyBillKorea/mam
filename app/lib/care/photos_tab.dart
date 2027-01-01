@@ -84,7 +84,7 @@ class PhotosTab extends StatelessWidget {
                 final p = photos[i];
                 return Material(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
+                  shape: cardShape,
                   clipBehavior: Clip.antiAlias,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

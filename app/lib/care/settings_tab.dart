@@ -93,7 +93,12 @@ class _SettingsTabState extends State<SettingsTab> {
                 child: FittedBox(
                   child: Text(
                     '${_code!.substring(0, 3)} ${_code!.substring(3)}',
-                    style: const TextStyle(fontSize: 54, letterSpacing: 4, fontWeight: FontWeight.w800, color: C.blue),
+                    style: const TextStyle(
+                      fontSize: 54,
+                      letterSpacing: 4,
+                      fontWeight: FontWeight.w800,
+                      color: C.accent,
+                    ),
                   ),
                 ),
               ),
@@ -184,7 +189,11 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 14),
     padding: const EdgeInsets.all(18),
-    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      border: Border.all(color: C.line),
+      borderRadius: BorderRadius.circular(20),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -238,10 +238,14 @@ class _AddPageState extends State<AddPage> {
         return [
           Container(
             padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: C.line),
+              borderRadius: BorderRadius.circular(20),
+            ),
             child: Column(
               children: [
-                Icon(iconOf(_icon), size: 84, color: C.blue),
+                Icon(iconOf(_icon), size: 84, color: C.accent),
                 const SizedBox(height: 10),
                 Text(
                   _title,
@@ -296,7 +300,7 @@ class _Tile extends StatelessWidget {
     onPressed: onTap,
     child: Column(
       children: [
-        if (icon != null) Icon(icon, size: 46, color: C.blue),
+        if (icon != null) Icon(icon, size: 46, color: C.accent),
         Text(
           label,
           textAlign: TextAlign.center,

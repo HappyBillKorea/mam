@@ -164,7 +164,7 @@ class ScheduleFace extends StatelessWidget {
         child: Icon(
           done != null ? Icons.check_circle : iconOf(s.icon),
           size: 96,
-          color: done != null ? C.green : C.blue,
+          color: done != null ? C.green : C.accent,
         ),
       ),
       const SizedBox(height: 18),
@@ -267,7 +267,7 @@ class _AlarmPageState extends State<AlarmPage> {
       return PopScope(
         canPop: false,
         child: Scaffold(
-          backgroundColor: done == null ? const Color(0xFFD9E6F7) : C.greenSoft,
+          backgroundColor: done == null ? const Color(0xFFF3E6D6) : C.greenSoft,
           body: SafeArea(
             child: Centered(
               child: Padding(

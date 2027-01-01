@@ -61,10 +61,10 @@ class MomHome extends StatelessWidget {
                   const SizedBox(height: 14),
                   const _Menu(
                     items: [
-                      ('오늘 할 일', Icons.checklist, C.blue, TodayPage()),
+                      ('오늘 할 일', Icons.checklist, C.ink, TodayPage()),
                       ('놀이하기', Icons.extension, C.green, GamesPage()),
                       ('사진 보기', Icons.photo_library, C.plum, PhotosPage()),
-                      ('일정 넣기', Icons.edit_calendar, C.amber, AddPage()),
+                      ('일정 넣기', Icons.edit_calendar, C.accent, AddPage()),
                     ],
                   ),
                   const SizedBox(height: 18),
@@ -114,7 +114,7 @@ class _Calendar extends StatelessWidget {
     final w = weekdayOf(day);
     final color = switch (w) {
       0 => C.red,
-      6 => C.blue,
+      6 => C.saturday,
       _ => C.ink,
     };
     final time = sayTime(timeKey(k));
@@ -125,15 +125,14 @@ class _Calendar extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        shape: cardShape,
         clipBehavior: Clip.antiAlias,
-        elevation: 2,
         child: InkWell(
           onTap: () => _say(context, day, time),
           child: Column(
             children: [
               Container(
-                color: C.red,
+                color: C.ink,
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 child: Row(
                   children: [
@@ -209,7 +208,7 @@ class _Calm extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(22),
-    decoration: BoxDecoration(color: C.greenSoft, borderRadius: BorderRadius.circular(18)),
+    decoration: BoxDecoration(color: C.greenSoft, borderRadius: BorderRadius.circular(20)),
     child: Text(
       text,
       textAlign: TextAlign.center,
@@ -235,7 +234,7 @@ class _Menu extends StatelessWidget {
               button: true,
               child: Material(
                 color: color,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(20),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => unawaited(go(context, page)),

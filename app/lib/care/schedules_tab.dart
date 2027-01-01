@@ -36,11 +36,11 @@ class SchedulesTab extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: Material(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
+                shape: cardShape,
                 clipBehavior: Clip.antiAlias,
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  leading: Icon(iconOf(s.icon), size: 34, color: C.blue),
+                  leading: Icon(iconOf(s.icon), size: 34, color: C.accent),
                   title: Text(
                     '${sayTime(s.time)}  ${s.title}',
                     style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: C.ink),
@@ -149,7 +149,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
               children: [
                 for (final MapEntry(:key, :value) in scheduleIcons.entries)
                   ChoiceChip(
-                    avatar: Icon(value.$1, size: 22, color: C.blue),
+                    avatar: Icon(value.$1, size: 22, color: C.accent),
                     label: Text(value.$2, style: const TextStyle(fontSize: 16)),
                     selected: _icon == key,
                     showCheckmark: false,

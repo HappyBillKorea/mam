@@ -1,17 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+/// 따뜻한 종이 바탕에 먹색과 구릿빛. withtime.kr과 같은 결이다.
 abstract final class C {
-  static const ink = Color(0xFF14212B);
-  static const soft = Color(0xFF475866);
-  static const line = Color(0xFFC5D0D6);
-  static const ground = Color(0xFFE6EEF0);
-  static const red = Color(0xFFC3202F);
-  static const blue = Color(0xFF1D4E9E);
-  static const green = Color(0xFF1B7245);
-  static const greenSoft = Color(0xFFDDF0E4);
-  static const plum = Color(0xFF74397F);
-  static const amber = Color(0xFF8A5200);
-  static const amberSoft = Color(0xFFFCEFD3);
+  static const ink = Color(0xFF24201C);
+  static const soft = Color(0xFF5C554D);
+  static const accent = Color(0xFF8A5D3B);
+  static const line = Color(0xFFDDD6CA);
+  static const ground = Color(0xFFF4F1EB);
+
+  /// PC처럼 넓은 화면에서 종이 바깥.
+  static const backdrop = Color(0xFFE9E4DA);
+  static const red = Color(0xFFB3352B);
+  static const saturday = Color(0xFF2F5597);
+  static const green = Color(0xFF4E6136);
+  static const greenSoft = Color(0xFFE7EAD9);
+  static const plum = Color(0xFF6E4657);
+  static const amber = Color(0xFF85500F);
+  static const amberSoft = Color(0xFFF7E8CF);
 }
 
 /// 일정에 붙이는 그림. 서버에는 이름만 저장한다.
@@ -34,17 +39,17 @@ const scheduleIcons = <String, (IconData, String)>{
 IconData iconOf(String? name) => (scheduleIcons[name] ?? scheduleIcons['etc']!).$1;
 
 ThemeData buildTheme() {
-  const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14)));
+  const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)));
   const button = TextStyle(fontFamily: 'Pretendard', fontSize: 18, fontWeight: FontWeight.w700);
-  final scheme = ColorScheme.fromSeed(seedColor: C.blue).copyWith(
-    primary: C.blue,
+  final scheme = ColorScheme.fromSeed(seedColor: C.accent).copyWith(
+    primary: C.ink,
     onPrimary: Colors.white,
     surface: Colors.white,
     onSurface: C.ink,
     onSurfaceVariant: C.soft,
     error: C.red,
-    outline: const Color(0xFF6C7D89),
-    secondaryContainer: const Color(0xFFD5E2F5),
+    outline: const Color(0xFF8C8172),
+    secondaryContainer: const Color(0xFFEBDFD0),
     onSecondaryContainer: C.ink,
   );
   return ThemeData(
@@ -68,23 +73,67 @@ ThemeData buildTheme() {
         shape: shape,
         foregroundColor: C.ink,
         backgroundColor: Colors.white,
-        side: const BorderSide(color: Color(0xFF6C7D89), width: 1.5),
+        side: const BorderSide(color: Color(0xFF8C8172), width: 1.5),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(minimumSize: const Size(48, 48), textStyle: button.copyWith(fontSize: 17)),
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        foregroundColor: C.accent,
+        textStyle: button.copyWith(fontSize: 17),
+      ),
     ),
     inputDecorationTheme: const InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
-      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
     ),
-    navigationBarTheme: const NavigationBarThemeData(backgroundColor: Colors.white),
+    navigationBarTheme: const NavigationBarThemeData(backgroundColor: C.ground),
+    chipTheme: const ChipThemeData(
+      backgroundColor: Colors.white,
+      side: BorderSide(color: C.line),
+    ),
+    dialogTheme: const DialogThemeData(backgroundColor: C.ground),
     snackBarTheme: const SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       contentTextStyle: TextStyle(fontFamily: 'Pretendard', fontSize: 17, fontWeight: FontWeight.w500),
     ),
   );
+}
+
+/// 흰 카드의 모양. 그림자 대신 얇은 선으로 나눈다.
+const cardShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.all(Radius.circular(20)),
+  side: BorderSide(color: C.line),
+);
+
+/// PC에서는 가운데 종이 한 장처럼 보여 준다.
+class PaperFrame extends StatelessWidget {
+  const PaperFrame({required this.child, super.key});
+  final Widget child;
+  static const _width = 640.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    if (media.size.width <= 900) return child;
+    return ColoredBox(
+      color: C.backdrop,
+      child: Center(
+        child: Container(
+          width: _width,
+          decoration: const BoxDecoration(
+            color: C.ground,
+            boxShadow: [BoxShadow(color: Color(0x1F24201C), blurRadius: 32)],
+          ),
+          child: MediaQuery(
+            data: media.copyWith(size: Size(_width, media.size.height)),
+            child: ClipRect(child: child),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// 넓은 화면에서 글줄이 너무 길어지지 않게 가운데로 모은다.
