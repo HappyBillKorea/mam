@@ -97,7 +97,7 @@ class _SettingsTabState extends State<SettingsTab> {
                       fontSize: 54,
                       letterSpacing: 4,
                       fontWeight: FontWeight.w800,
-                      color: C.accent,
+                      color: C.primary,
                     ),
                   ),
                 ),
@@ -119,7 +119,7 @@ class _SettingsTabState extends State<SettingsTab> {
             ),
             if (info.devices > 0)
               TextButton(
-                style: TextButton.styleFrom(foregroundColor: C.red),
+                style: TextButton.styleFrom(foregroundColor: C.danger),
                 onPressed: () => unawaited(_disconnect()),
                 child: const Text('모든 엄마 기기 연결 끊기'),
               ),
@@ -160,7 +160,7 @@ class _SettingsTabState extends State<SettingsTab> {
               child: const Text('로그아웃'),
             ),
             TextButton(
-              style: TextButton.styleFrom(foregroundColor: C.red),
+              style: TextButton.styleFrom(foregroundColor: C.danger),
               onPressed: () => unawaited(_deleteAccount()),
               child: const Text('계정과 모든 자료 지우기'),
             ),
@@ -244,7 +244,7 @@ class _AskDialogState extends State<_AskDialog> {
     actions: [
       OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),
       FilledButton(
-        style: widget.danger ? FilledButton.styleFrom(backgroundColor: C.red) : null,
+        style: widget.danger ? FilledButton.styleFrom(backgroundColor: C.danger) : null,
         onPressed: () => Navigator.pop(context, [for (final f in _fields) f.text]),
         child: Text(widget.yes),
       ),

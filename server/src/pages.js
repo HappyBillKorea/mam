@@ -1,10 +1,10 @@
 const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const shell = (title, body) => `<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · 엄마의 하루</title>
-<style>body{font:17px/1.7 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 20px 80px;color:#24201c;background:#f4f1eb}
-h1{font-size:28px;line-height:1.3}a{color:#8a5d3b}h2{font-size:20px;margin-top:36px}label{display:block;margin:16px 0}
-input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #8c8172;border-radius:14px}
-button{font:inherit;font-weight:700;padding:14px 20px;border:0;border-radius:14px;background:#b3352b;color:#fff}</style>
+<style>body{font:17px/1.7 system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 20px 80px;color:#12301f;background:#f1faf2}
+h1{font-size:28px;line-height:1.3}a{color:#0a7d45}h2{font-size:20px;margin-top:36px}label{display:block;margin:16px 0}
+input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #68907a;border-radius:14px}
+button{font:inherit;font-weight:700;padding:14px 20px;border:0;border-radius:14px;background:#c62828;color:#fff}</style>
 <h1>${title}</h1>${body}</html>`;
 
 export const privacyPage = (email) => shell('개인정보 처리방침', `

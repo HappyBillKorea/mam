@@ -193,7 +193,7 @@ class _PhotoFormPageState extends State<_PhotoFormPage> {
               liveRegion: true,
               child: Text(
                 _error!,
-                style: const TextStyle(fontSize: 17, color: C.red, fontWeight: FontWeight.w700),
+                style: const TextStyle(fontSize: 17, color: C.danger, fontWeight: FontWeight.w700),
               ),
             ),
           const SizedBox(height: 16),

@@ -1,22 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 
-/// 따뜻한 종이 바탕에 먹색과 구릿빛. withtime.kr과 같은 결이다.
+/// 새잎 팔레트. 초록은 "지금 할 일"과 "잘했어요"를 뜻하고, 메뉴 네 색은 색각이 달라도 서로 구분된다.
 abstract final class C {
-  static const ink = Color(0xFF24201C);
-  static const soft = Color(0xFF5C554D);
-  static const accent = Color(0xFF8A5D3B);
-  static const line = Color(0xFFDDD6CA);
-  static const ground = Color(0xFFF4F1EB);
+  static const ground = Color(0xFFF1FAF2);
+  static const ink = Color(0xFF12301F);
+  static const soft = Color(0xFF476354);
+  static const line = Color(0xFFD5EADA);
+  static const outline = Color(0xFF68907A);
+  static const primary = Color(0xFF0A7D45);
+  static const primarySoft = Color(0xFFDDF5E4);
+  static const menuTasks = Color(0xFF0A7D45);
+  static const menuGames = Color(0xFFFFDC4F);
+  static const menuPhotos = Color(0xFFFE8994);
+  static const menuAdd = Color(0xFF73BFFE);
+  static const done = Color(0xFF0A7D45);
+  static const doneSoft = Color(0xFFDDF5E4);
+  static const warn = Color(0xFF7F4D00);
+  static const warnSoft = Color(0xFFFFF1C4);
+  static const danger = Color(0xFFC62828);
+  static const header = Color(0xFF0A7D45);
+  static const sunday = Color(0xFFCC2936);
+  static const saturday = Color(0xFF1B62C4);
 
   /// PC처럼 넓은 화면에서 종이 바깥.
-  static const backdrop = Color(0xFFE9E4DA);
-  static const red = Color(0xFFB3352B);
-  static const saturday = Color(0xFF2F5597);
-  static const green = Color(0xFF4E6136);
-  static const greenSoft = Color(0xFFE7EAD9);
-  static const plum = Color(0xFF6E4657);
-  static const amber = Color(0xFF85500F);
-  static const amberSoft = Color(0xFFF7E8CF);
+  static const backdrop = Color(0xFFD3F0DB);
+  static const flower = Color(0xFFF2606F);
+  static const flowers = [flower, Color(0xFFF5B700), Color(0xFF3F9FEA)];
+
+  /// 바탕색에 맞는 글자색. 밝은 노랑·분홍·하늘 위에서는 흰 글자가 읽히지 않는다.
+  static Color on(Color background) => background.computeLuminance() < 0.3 ? Colors.white : ink;
 }
 
 /// 일정에 붙이는 그림. 서버에는 이름만 저장한다.
@@ -47,15 +59,15 @@ bool _keyboardFocus(Set<WidgetState> s) =>
 ThemeData buildTheme() {
   const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)));
   const button = TextStyle(fontFamily: 'Pretendard', fontSize: 18, fontWeight: FontWeight.w700);
-  final scheme = ColorScheme.fromSeed(seedColor: C.accent).copyWith(
-    primary: C.ink,
+  final scheme = ColorScheme.fromSeed(seedColor: C.primary).copyWith(
+    primary: C.primary,
     onPrimary: Colors.white,
     surface: Colors.white,
     onSurface: C.ink,
     onSurfaceVariant: C.soft,
-    error: C.red,
-    outline: const Color(0xFF8C8172),
-    secondaryContainer: const Color(0xFFEBDFD0),
+    error: C.danger,
+    outline: C.outline,
+    secondaryContainer: C.primarySoft,
     onSecondaryContainer: C.ink,
   );
   return ThemeData(
@@ -72,7 +84,7 @@ ThemeData buildTheme() {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(minimumSize: const Size(64, 54), textStyle: button, shape: shape).copyWith(
         side: WidgetStateProperty.resolveWith(
-          (s) => _keyboardFocus(s) ? const BorderSide(color: Color(0xFFF2C38F), width: 4) : null,
+          (s) => _keyboardFocus(s) ? const BorderSide(color: Color(0xFFFFDC4F), width: 4) : null,
         ),
       ),
     ),
@@ -87,15 +99,15 @@ ThemeData buildTheme() {
           ).copyWith(
             side: WidgetStateProperty.resolveWith(
               (s) => _keyboardFocus(s)
-                  ? const BorderSide(color: C.accent, width: 4)
-                  : const BorderSide(color: Color(0xFF8C8172), width: 1.5),
+                  ? const BorderSide(color: C.primary, width: 4)
+                  : const BorderSide(color: C.outline, width: 1.5),
             ),
           ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         minimumSize: const Size(48, 48),
-        foregroundColor: C.accent,
+        foregroundColor: C.primary,
         textStyle: button.copyWith(fontSize: 17),
       ),
     ),
@@ -105,7 +117,7 @@ ThemeData buildTheme() {
       border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: C.ground,
+      backgroundColor: Colors.white,
       labelTextStyle: WidgetStateProperty.resolveWith(
         (s) => TextStyle(
           fontFamily: 'Pretendard',
@@ -115,11 +127,11 @@ ThemeData buildTheme() {
         ),
       ),
     ),
-    // 기본 회색 음영은 아이보리 위에서 때 묻은 것처럼 보여 구릿빛으로 바꾼다.
-    hoverColor: C.accent.withValues(alpha: 0.06),
-    focusColor: C.accent.withValues(alpha: 0.12),
-    splashColor: C.accent.withValues(alpha: 0.14),
-    highlightColor: C.accent.withValues(alpha: 0.08),
+    // 기본 회색 음영은 밝은 바탕에서 때 묻은 것처럼 보여 초록으로 바꾼다.
+    hoverColor: C.primary.withValues(alpha: 0.06),
+    focusColor: C.primary.withValues(alpha: 0.12),
+    splashColor: C.primary.withValues(alpha: 0.14),
+    highlightColor: C.primary.withValues(alpha: 0.08),
     segmentedButtonTheme: const SegmentedButtonThemeData(
       style: ButtonStyle(
         padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8, vertical: 16)),
@@ -165,7 +177,7 @@ class PaperFrame extends StatelessWidget {
           width: _width,
           decoration: const BoxDecoration(
             color: C.ground,
-            boxShadow: [BoxShadow(color: Color(0x1F24201C), blurRadius: 32)],
+            boxShadow: [BoxShadow(color: Color(0x1A12301F), blurRadius: 32)],
           ),
           child: MediaQuery(
             data: media.copyWith(size: Size(_width, media.size.height)),
@@ -193,8 +205,8 @@ class _TapCardState extends State<TapCard> {
 
   @override
   Widget build(BuildContext context) {
-    final dark = widget.color.computeLuminance() < 0.3;
-    final ink = (dark ? Colors.white : C.accent).withValues(alpha: 0.14);
+    final dark = C.on(widget.color) == Colors.white;
+    final ink = (dark ? Colors.white : C.primary).withValues(alpha: 0.14);
     return Semantics(
       button: true,
       enabled: widget.onTap != null,
@@ -202,7 +214,7 @@ class _TapCardState extends State<TapCard> {
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          border: _focused ? Border.all(color: dark ? const Color(0xFFF2C38F) : C.accent, width: 5) : null,
+          border: _focused ? Border.all(color: dark ? const Color(0xFFFFDC4F) : C.primary, width: 5) : null,
         ),
         child: Material(
           color: widget.color,
@@ -285,7 +297,7 @@ Future<bool> confirm(
         actions: [
           OutlinedButton(onPressed: () => Navigator.pop(c, false), child: const Text('아니요')),
           FilledButton(
-            style: danger ? FilledButton.styleFrom(backgroundColor: C.red) : null,
+            style: danger ? FilledButton.styleFrom(backgroundColor: C.danger) : null,
             onPressed: () => Navigator.pop(c, true),
             child: Text(yes),
           ),

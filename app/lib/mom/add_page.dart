@@ -241,7 +241,7 @@ class _AddPageState extends State<AddPage> {
             ),
             child: Column(
               children: [
-                Icon(iconOf(_icon), size: 84, color: C.accent),
+                Icon(iconOf(_icon), size: 84, color: C.primary),
                 const SizedBox(height: 10),
                 Text(
                   _title,
@@ -260,7 +260,7 @@ class _AddPageState extends State<AddPage> {
           BigButton(
             _saving ? '넣고 있어요' : '네, 넣을게요',
             icon: Icons.check,
-            color: C.green,
+            color: C.done,
             onTap: _saving ? null : () => unawaited(_save()),
           ),
         ];
@@ -296,7 +296,7 @@ class _Tile extends StatelessWidget {
     onPressed: onTap,
     child: Column(
       children: [
-        if (icon != null) Icon(icon, size: 46, color: C.accent),
+        if (icon != null) Icon(icon, size: 46, color: C.primary),
         Text(
           label,
           textAlign: TextAlign.center,

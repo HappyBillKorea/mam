@@ -6,7 +6,6 @@ import 'package:mam/app/app_cubit.dart';
 import 'package:mam/core/api.dart';
 import 'package:mam/core/session.dart';
 import 'package:mam/core/theme.dart';
-import 'package:mam/core/time.dart';
 import 'package:mam/mom/mom_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,7 +54,7 @@ class StartPage extends StatelessWidget {
                           height: 1.3,
                           fontWeight: FontWeight.w500,
                           letterSpacing: -1,
-                          color: C.accent,
+                          color: C.primary,
                         ),
                       ),
                       SizedBox(height: 14),
@@ -83,91 +82,18 @@ class StartPage extends StatelessWidget {
   );
 }
 
-/// 오늘 날짜의 일력과 꽃. 이 앱이 하는 일을 한눈에 보여 준다.
+/// 엄마와 딸 그림. CellCog로 만들었다.
 class _Hero extends StatelessWidget {
   const _Hero();
 
   @override
-  Widget build(BuildContext context) {
-    final k = nowKst();
-    final w = weekdayOf(dateKey(k));
-    return ExcludeSemantics(
-      child: MediaQuery.withNoTextScaling(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: SizedBox(
-            height: 220,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFFE9D3B6), Color(0xFFC79B70)],
-                    ),
-                  ),
-                ),
-                const Align(
-                  alignment: Alignment.bottomCenter,
-                  child: ColoredBox(
-                    color: Color(0xFF8A5D3B),
-                    child: SizedBox(height: 46, width: double.infinity),
-                  ),
-                ),
-                const Positioned(left: 22, bottom: 30, child: Icon(Icons.local_florist, size: 92, color: C.red)),
-                const Positioned(right: 22, bottom: 30, child: Icon(Icons.local_cafe, size: 66, color: C.ground)),
-                Align(
-                  alignment: const Alignment(0.12, 0.2),
-                  child: Container(
-                    width: 128,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: const [BoxShadow(color: Color(0x4024201C), blurRadius: 16, offset: Offset(0, 6))],
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          color: C.ink,
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          child: Text(
-                            '${k.month}월',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
-                          ),
-                        ),
-                        Text(
-                          '${k.day}',
-                          style: const TextStyle(
-                            fontSize: 72,
-                            height: 1.15,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -3,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            '${weekdays[w]}요일',
-                            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: C.accent),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(22),
+    child: AspectRatio(
+      aspectRatio: 1200 / 780,
+      child: Image.asset('assets/images/hero.webp', fit: BoxFit.cover, excludeFromSemantics: true),
+    ),
+  );
 }
 
 class AccountPage extends StatefulWidget {
@@ -255,7 +181,7 @@ class _AccountPageState extends State<AccountPage> {
                   liveRegion: true,
                   child: Text(
                     _error!,
-                    style: const TextStyle(fontSize: 17, color: C.red, fontWeight: FontWeight.w700),
+                    style: const TextStyle(fontSize: 17, color: C.danger, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -339,11 +265,11 @@ class _PairPageState extends State<PairPage> {
               liveRegion: true,
               child: Text(
                 _error!,
-                style: const TextStyle(fontSize: 18, height: 1.4, color: C.red, fontWeight: FontWeight.w700),
+                style: const TextStyle(fontSize: 18, height: 1.4, color: C.danger, fontWeight: FontWeight.w700),
               ),
             ),
           const SizedBox(height: 16),
-          BigButton('연결하기', color: C.green, onTap: _busy || _code.text.length != 6 ? null : () => unawaited(_submit())),
+          BigButton('연결하기', color: C.done, onTap: _busy || _code.text.length != 6 ? null : () => unawaited(_submit())),
           const SizedBox(height: 20),
           const Text(
             '연결하면 알림을 켤지 물어봐요. 일정 시간에 소리로 알려 드리려면 꼭 허용해 주세요.',

@@ -69,7 +69,7 @@ class SpeakButton extends StatelessWidget {
 }
 
 class BigButton extends StatelessWidget {
-  const new(this.label, {required this.onTap, this.icon, this.color = C.ink, this.outlined = false, super.key});
+  const new(this.label, {required this.onTap, this.icon, this.color = C.primary, this.outlined = false, super.key});
   final String label;
   final VoidCallback? onTap;
   final IconData? icon;
@@ -78,11 +78,11 @@ class BigButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = outlined ? C.ink : Colors.white;
+    final fg = outlined ? C.ink : C.on(color);
     return TapCard(
       onTap: onTap,
       color: outlined ? Colors.white : color,
-      side: outlined ? const BorderSide(color: Color(0xFF8C8172), width: 2) : null,
+      side: outlined ? const BorderSide(color: C.outline, width: 2) : null,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 84, minWidth: double.infinity),
         child: Padding(
@@ -119,22 +119,27 @@ class ScheduleCard extends StatelessWidget {
     final isDone = done != null;
     return TapCard(
       onTap: onTap,
-      color: isDone ? C.greenSoft : Colors.white,
+      color: isDone ? C.doneSoft : Colors.white,
       side: const BorderSide(color: C.line),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Row(
           children: [
-            Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.green : C.accent),
+            Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.done : C.primary),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (label != null)
-                    Text(
-                      label!,
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.accent),
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      decoration: BoxDecoration(color: C.warnSoft, borderRadius: BorderRadius.circular(99)),
+                      child: Text(
+                        label!,
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.warn),
+                      ),
                     ),
                   Text(
                     sayTime(s.time),
@@ -144,7 +149,7 @@ class ScheduleCard extends StatelessWidget {
                   if (isDone)
                     Text(
                       '${sayMs(done!)}에 했어요',
-                      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: C.green),
+                      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: C.done),
                     ),
                 ],
               ),
@@ -162,7 +167,7 @@ class Flowers extends StatelessWidget {
   const new(this.count, {this.size = 34, super.key});
   final int count;
   final double size;
-  static const List<Color> _colors = [C.red, Color(0xFFC98A3C), C.plum, C.accent];
+  static const List<Color> _colors = C.flowers;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
@@ -200,8 +205,8 @@ class _PraisePageState extends State<PraisePage> {
     final flowers = context.select<MomCubit, int>((c) => c.state.flowers);
     final still = MediaQuery.disableAnimationsOf(context);
     return MomPage(
-      background: C.greenSoft,
-      bottom: BigButton('좋아요', color: C.green, onTap: () => Navigator.of(context).popUntil((r) => r.isFirst)),
+      background: C.doneSoft,
+      bottom: BigButton('좋아요', color: C.done, onTap: () => Navigator.of(context).popUntil((r) => r.isFirst)),
       child: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -212,7 +217,7 @@ class _PraisePageState extends State<PraisePage> {
                 duration: const Duration(milliseconds: 900),
                 curve: Curves.elasticOut,
                 builder: (_, v, child) => Transform.scale(scale: v, child: child),
-                child: const Icon(Icons.local_florist, size: 150, color: C.red),
+                child: const Icon(Icons.local_florist, size: 150, color: C.flower),
               ),
               const SizedBox(height: 16),
               Text(
@@ -230,7 +235,7 @@ class _PraisePageState extends State<PraisePage> {
               if (flowers > 0) ...[
                 Text(
                   '오늘 핀 꽃 $flowers송이',
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.green),
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.done),
                 ),
                 const SizedBox(height: 8),
                 Flowers(flowers, size: 44),

@@ -54,7 +54,7 @@ class _CareHomeState extends State<CareHome> {
                 if (st.error != null)
                   Container(
                     width: double.infinity,
-                    color: C.amberSoft,
+                    color: C.warnSoft,
                     padding: const EdgeInsets.all(12),
                     child: Text(st.error!, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   ),
@@ -134,7 +134,7 @@ class _Banner extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(top: 10),
     padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(color: C.amberSoft, borderRadius: BorderRadius.circular(14)),
+    decoration: BoxDecoration(color: C.warnSoft, borderRadius: BorderRadius.circular(14)),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -184,7 +184,7 @@ class _HistoryTab extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w700,
-                                  color: d.total > 0 && d.done == d.total ? C.green : C.ink,
+                                  color: d.total > 0 && d.done == d.total ? C.done : C.ink,
                                 ),
                               ),
                             ],

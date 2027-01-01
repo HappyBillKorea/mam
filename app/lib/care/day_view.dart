@@ -54,18 +54,40 @@ class DayView extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: C.primarySoft, borderRadius: BorderRadius.circular(16)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 day.items.isEmpty ? '정해진 일정이 없어요' : '일정 ${day.items.length}개 중 $done개 했어요',
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Colors.white),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: C.ink),
               ),
+              if (day.items.isNotEmpty && day.items.length <= 20)
+                ExcludeSemantics(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 10, bottom: 6),
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < day.items.length; i++)
+                          Expanded(
+                            child: Container(
+                              height: 10,
+                              margin: EdgeInsets.only(left: i == 0 ? 0 : 4),
+                              decoration: BoxDecoration(
+                                color: i < done ? C.done : Colors.white,
+                                border: Border.all(color: i < done ? C.done : C.outline),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               const SizedBox(height: 4),
               Text(
                 '앱 사용 ${day.count('open')}번 · 놀이 ${day.count('game')}번 · 사진 보기 ${day.count('photo')}번',
-                style: const TextStyle(fontSize: 17, color: Color(0xFFDDD3C5)),
+                style: const TextStyle(fontSize: 17, color: C.soft),
               ),
             ],
           ),
@@ -130,11 +152,11 @@ class _Item extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = i.schedule;
     final late = !isToday || minutesOf(timeKey(nowKst())) - minutesOf(s.time) > 30;
-    final (String label, Color color) = i.doneAt != null
-        ? ('${sayMs(i.doneAt!)}에 했어요', C.green)
+    final (String label, Color color, IconData mark) = i.doneAt != null
+        ? ('${sayMs(i.doneAt!)}에 했어요', C.done, Icons.check_circle)
         : late
-        ? ('안 했어요', C.red)
-        : ('아직이에요', C.soft);
+        ? ('안 했어요', C.danger, Icons.cancel)
+        : ('아직이에요', C.soft, Icons.schedule);
     final seen = i.seenAt == null
         ? '확인 안 함'
         : '${sayMs(i.seenAt!)}에 확인${i.seenCount > 1 ? ', 모두 ${i.seenCount}번' : ''}';
@@ -148,7 +170,7 @@ class _Item extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(iconOf(s.icon), size: 34, color: color),
+          Icon(iconOf(s.icon), size: 34, color: C.primary),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -159,9 +181,17 @@ class _Item extends StatelessWidget {
                   style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  label,
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: color),
+                Row(
+                  children: [
+                    Icon(mark, size: 20, color: color),
+                    const SizedBox(width: 5),
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: color),
+                      ),
+                    ),
+                  ],
                 ),
                 Text(seen, style: const TextStyle(fontSize: 16, color: C.soft)),
               ],

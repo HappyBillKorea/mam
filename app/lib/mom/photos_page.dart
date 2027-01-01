@@ -106,7 +106,7 @@ class _PhotosPageState extends State<PhotosPage> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: BigButton('다음', icon: Icons.arrow_forward, color: C.plum, onTap: () => _move(1)),
+                  child: BigButton('다음', icon: Icons.arrow_forward, color: C.menuPhotos, onTap: () => _move(1)),
                 ),
               ],
             ),
@@ -127,7 +127,7 @@ class _PhotosPageState extends State<PhotosPage> {
                       color: Colors.white,
                       border: Border.all(color: C.line),
                       borderRadius: BorderRadius.circular(6),
-                      boxShadow: const [BoxShadow(color: Color(0x2624201C), blurRadius: 18, offset: Offset(0, 6))],
+                      boxShadow: const [BoxShadow(color: Color(0x2412301F), blurRadius: 18, offset: Offset(0, 6))],
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(10),
@@ -144,7 +144,7 @@ class _PhotosPageState extends State<PhotosPage> {
                   if (p.year.isNotEmpty)
                     Text(
                       p.year,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.plum),
+                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.primary),
                     ),
                   Text(
                     p.caption,

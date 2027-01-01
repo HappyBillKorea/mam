@@ -118,12 +118,12 @@ class _DetailPageState extends State<DetailPage> {
               child: const Text('잘못 눌렀어요', style: TextStyle(fontSize: 22)),
             )
           : switch (moment) {
-              Moment.early => _Notice('아직 시간이 아니에요.\n${sayTime(s.time)}에 해요.', C.amberSoft),
-              Moment.now => BigButton('했어요', icon: Icons.check, color: C.green, onTap: () => _done(s)),
+              Moment.early => _Notice('아직 시간이 아니에요.\n${sayTime(s.time)}에 해요.', C.warnSoft),
+              Moment.now => BigButton('했어요', icon: Icons.check, color: C.done, onTap: () => _done(s)),
               Moment.late => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const _Notice('시간이 많이 지났어요.\n하기 전에 가족에게 물어보세요.', C.amberSoft),
+                  const _Notice('시간이 많이 지났어요.\n하기 전에 가족에게 물어보세요.', C.warnSoft),
                   const SizedBox(height: 10),
                   BigButton('아까 했어요', icon: Icons.check, outlined: true, onTap: () => _done(s)),
                 ],
@@ -160,11 +160,11 @@ class ScheduleFace extends StatelessWidget {
       Container(
         width: 150,
         height: 150,
-        decoration: BoxDecoration(color: done != null ? C.greenSoft : Colors.white, shape: BoxShape.circle),
+        decoration: BoxDecoration(color: done != null ? C.doneSoft : Colors.white, shape: BoxShape.circle),
         child: Icon(
           done != null ? Icons.check_circle : iconOf(s.icon),
           size: 96,
-          color: done != null ? C.green : C.accent,
+          color: done != null ? C.done : C.primary,
         ),
       ),
       const SizedBox(height: 18),
@@ -185,7 +185,7 @@ class ScheduleFace extends StatelessWidget {
           style: const TextStyle(fontSize: 26, height: 1.45, fontWeight: FontWeight.w500),
         ),
       ],
-      if (done != null) ...[const SizedBox(height: 18), _Notice('${sayMs(done!)}에 이미 했어요.\n또 하지 않아도 돼요.', C.greenSoft)],
+      if (done != null) ...[const SizedBox(height: 18), _Notice('${sayMs(done!)}에 이미 했어요.\n또 하지 않아도 돼요.', C.doneSoft)],
     ],
   );
 }
@@ -267,7 +267,7 @@ class _AlarmPageState extends State<AlarmPage> {
       return PopScope(
         canPop: false,
         child: Scaffold(
-          backgroundColor: done == null ? const Color(0xFFF3E6D6) : C.greenSoft,
+          backgroundColor: done == null ? C.primarySoft : C.doneSoft,
           body: SafeArea(
             child: Centered(
               child: Padding(
@@ -291,7 +291,7 @@ class _AlarmPageState extends State<AlarmPage> {
                     if (s == null || done != null)
                       BigButton('알겠어요', onTap: () => context.read<MomCubit>().closeAlarm())
                     else if (momentOf(s) == Moment.late) ...[
-                      const _Notice('시간이 많이 지났어요.\n하기 전에 가족에게 물어보세요.', C.amberSoft),
+                      const _Notice('시간이 많이 지났어요.\n하기 전에 가족에게 물어보세요.', C.warnSoft),
                       const SizedBox(height: 12),
                       BigButton(
                         '알겠어요',
@@ -302,7 +302,7 @@ class _AlarmPageState extends State<AlarmPage> {
                         },
                       ),
                     ] else ...[
-                      BigButton('했어요', icon: Icons.check, color: C.green, onTap: () => _answer(s, done: true)),
+                      BigButton('했어요', icon: Icons.check, color: C.done, onTap: () => _answer(s, done: true)),
                       const SizedBox(height: 12),
                       BigButton('조금 이따 할게요', outlined: true, onTap: () => _answer(s, done: false)),
                     ],

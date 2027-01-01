@@ -15,10 +15,10 @@ class GamesPage extends StatelessWidget {
   const new({super.key});
 
   static const Map<Game, (IconData, Color)> _look = {
-    Game.schedule: (Icons.event_available, C.ink),
-    Game.date: (Icons.calendar_today, C.red),
-    Game.money: (Icons.payments, C.green),
-    Game.math: (Icons.calculate, C.plum),
+    Game.schedule: (Icons.event_available, C.menuTasks),
+    Game.date: (Icons.calendar_today, C.menuAdd),
+    Game.money: (Icons.payments, C.menuGames),
+    Game.math: (Icons.calculate, C.menuPhotos),
   };
 
   @override
@@ -180,7 +180,7 @@ class _PlayPageState extends State<PlayPage> {
               children: [
                 const Text(
                   '함께 기억해 봐요',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.accent),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.primary),
                 ),
                 const SizedBox(height: 18),
                 ScheduleFace(_learn[_learned]),
@@ -215,7 +215,7 @@ class _PlayPageState extends State<PlayPage> {
                       : _out.isNotEmpty
                       ? '괜찮아요. 다시 골라 보세요.'
                       : '',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: _solved ? C.green : C.amber),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: _solved ? C.done : C.warn),
                 ),
               ),
             ),
@@ -234,7 +234,7 @@ class _PlayPageState extends State<PlayPage> {
                         : c.icon == null
                         ? null
                         : iconOf(c.icon),
-                    color: C.green,
+                    color: C.done,
                     outlined: !_solved,
                     onTap: _solved || _out.contains(i) ? null : () => _choose(i),
                   ),
@@ -259,7 +259,7 @@ class _Progress extends StatelessWidget {
           for (var i = 0; i < total; i++)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: Icon(Icons.local_florist, size: 36, color: i < done ? C.red : const Color(0xFFD3CABB)),
+              child: Icon(Icons.local_florist, size: 36, color: i < done ? C.flower : C.line),
             ),
         ],
       ),
@@ -295,10 +295,7 @@ class _Dots extends StatelessWidget {
                     Container(
                       width: 30,
                       height: 30,
-                      decoration: BoxDecoration(
-                        color: i == 0 ? C.red : const Color(0xFFC98A3C),
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(color: i == 0 ? C.menuTasks : C.menuAdd, shape: BoxShape.circle),
                     ),
                 ],
               ),

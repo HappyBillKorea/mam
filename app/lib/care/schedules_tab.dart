@@ -40,7 +40,7 @@ class SchedulesTab extends StatelessWidget {
                 clipBehavior: Clip.antiAlias,
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  leading: Icon(iconOf(s.icon), size: 34, color: C.accent),
+                  leading: Icon(iconOf(s.icon), size: 34, color: C.primary),
                   title: Text(
                     '${sayTime(s.time)}  ${s.title}',
                     style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: C.ink),
@@ -146,7 +146,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
               children: [
                 for (final MapEntry(:key, :value) in scheduleIcons.entries)
                   ChoiceChip(
-                    avatar: Icon(value.$1, size: 22, color: C.accent),
+                    avatar: Icon(value.$1, size: 22, color: C.primary),
                     label: Text(value.$2, style: const TextStyle(fontSize: 16)),
                     selected: _icon == key,
                     showCheckmark: false,
@@ -244,7 +244,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
                   liveRegion: true,
                   child: Text(
                     _error!,
-                    style: const TextStyle(fontSize: 17, color: C.red, fontWeight: FontWeight.w700),
+                    style: const TextStyle(fontSize: 17, color: C.danger, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -252,7 +252,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
             FilledButton(onPressed: _busy ? null : _save, child: const Text('저장')),
             if (widget.old != null)
               TextButton(
-                style: TextButton.styleFrom(foregroundColor: C.red),
+                style: TextButton.styleFrom(foregroundColor: C.danger),
                 onPressed: _busy ? null : () => unawaited(_remove()),
                 child: const Text('일정 지우기'),
               ),
