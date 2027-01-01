@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 개발할 때만 내 컴퓨터의 http 서버에 붙는다. 출시 빌드는 https만 쓴다. -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>

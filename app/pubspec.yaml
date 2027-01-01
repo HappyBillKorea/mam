@@ -1,0 +1,51 @@
+name: mam
+description: 엄마의 하루 - 가족이 함께 챙기는 일정과 기억 놀이
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ^3.47.0
+
+dependencies:
+  bloc: ^9.2.1
+  cached_network_image: ^4.1.2
+  cached_network_image_platform_interface: ^5.0.5
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_cache_manager: ^3.6.0
+  flutter_local_notifications: ^23.2.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  flutter_tts: ^4.2.5
+  http: ^1.7.0
+  image_picker: ^1.2.4
+  intl: ^0.20.2
+  material_ui: ^1.1.1
+  shared_preferences: ^2.5.6
+  timezone: ^0.11.2
+  uuid: ^4.7.0
+
+dev_dependencies:
+  bloc_lint: ^0.4.2
+  bloc_test: ^10.0.0
+  bloc_tools: ^0.1.0-dev.24
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/Pretendard-Medium.otf
+          weight: 500
+        - asset: assets/fonts/Pretendard-Bold.otf
+          weight: 700
+        - asset: assets/fonts/Pretendard-ExtraBold.otf
+          weight: 800
