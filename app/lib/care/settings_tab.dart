@@ -165,10 +165,10 @@ class _SettingsTabState extends State<SettingsTab> {
             onPressed: () => showLicensePage(context: context, applicationName: '엄마의 하루'),
             child: const Text('오픈소스 라이선스'),
           ),
-          const SelectableText(
+          SelectableText(
             '개인정보 처리방침: $apiUrl/privacy',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 15, color: C.soft),
+            style: const TextStyle(fontSize: 15, color: C.soft),
           ),
         ],
       ),

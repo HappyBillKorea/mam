@@ -5,8 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:mam/core/models.dart';
 
-/// 빌드할 때 --dart-define=API_URL=https://... 로 정한다.
-const apiUrl = String.fromEnvironment('API_URL', defaultValue: kReleaseMode && !kIsWeb ? '' : 'http://localhost:8787');
+const _builtUrl = String.fromEnvironment('API_URL', defaultValue: kReleaseMode ? '' : 'http://localhost:8787');
+
+/// 빌드할 때 --dart-define=API_URL=https://... 로 정한다. 웹에서는 정하지 않으면 지금 접속한 서버를 쓴다.
+final String apiUrl = _builtUrl.isEmpty && kIsWeb ? Uri.base.origin : _builtUrl;
 
 class ApiException implements Exception {
   const new(this.message, {this.status = 0});
@@ -21,7 +23,9 @@ class ApiException implements Exception {
 }
 
 class Api {
-  new({http.Client? client, this.token, this.baseUrl = apiUrl}) : _http = client ?? http.Client();
+  new({http.Client? client, this.token, String? baseUrl})
+    : baseUrl = baseUrl ?? apiUrl,
+      _http = client ?? http.Client();
 
   final http.Client _http;
   final String baseUrl;

@@ -3,6 +3,7 @@ import { randomBytes, randomInt, randomUUID, createHash, scrypt, timingSafeEqual
 import { promisify } from 'node:util';
 import { openDb } from './db.js';
 import { dateOf, timeOf, addDays, occursOn, isDate, isTime } from './time.js';
+import { webApp } from './web.js';
 import { privacyPage, deletePage } from './pages.js';
 
 const scryptAsync = promisify(scrypt);
@@ -51,8 +52,9 @@ function photoType(b) {
   return null;
 }
 
-export function createApp({ dataDir, trustProxy = false, corsOrigin = '', contactEmail = '', now = Date.now }) {
+export function createApp({ dataDir, trustProxy = false, corsOrigin = '', contactEmail = '', webDir = '', now = Date.now }) {
   const db = openDb(dataDir);
+  const web = webApp(webDir);
   const cache = new Map();
   const q = (sql) => { let s = cache.get(sql); if (!s) cache.set(sql, s = db.prepare(sql)); return s; };
   const tx = (fn) => {
@@ -376,6 +378,7 @@ export function createApp({ dataDir, trustProxy = false, corsOrigin = '', contac
         const m = /^(.*)\/([\w-]{1,64})$/.exec(url.pathname);
         if (m) { handler = routes[`${req.method} ${m[1]}/:id`]; id = m[2]; }
       }
+      if (!handler && web && await web(req, res, url.pathname)) return;
       if (!handler) throw new HttpError(404, '찾을 수 없어요.');
       const ctx = { req, res, url, id, body: {} };
       if (req.method === 'POST' || req.method === 'PUT') {

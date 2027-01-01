@@ -45,6 +45,11 @@ cd app && flutter analyze && very_good test
 Railway 프로젝트 "엄마의 하루"의 `mam-server` (싱가포르). 자료는 `/data` 볼륨에 있다.
 주소는 `https://mam-server-production-3bc3b3b9.up.railway.app`이고, 연결된 브랜치의 `server/`가 바뀌면 자동으로 배포된다.
 
+## 웹 버전
+
+서버 주소를 브라우저로 열면 같은 앱이 뜬다. 파일은 `server/web`에 있으며, 앱 코드를 바꾸면 `scripts/build-web.sh`를 실행하고 함께 커밋한다.
+웹에서는 창이 열려 있을 때만 알림이 나온다. 브라우저 하나에는 엄마용과 보호자용 중 하나만 연결된다.
+
 ## 출시 빌드
 
 앱 ID는 `com.happybillkorea.mam`이다. **스토어에 한 번 올리면 바꿀 수 없다.**
