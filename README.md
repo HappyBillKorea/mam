@@ -40,18 +40,23 @@ cd app && flutter analyze && very_good test
 | `CONTACT_EMAIL` | 개인정보 처리방침에 나오는 문의 이메일. 출시 전에 꼭 설정 |
 | `CORS_ORIGIN` | 웹 빌드로 시험할 때만 |
 
+## 운영 서버
+
+Railway 프로젝트 "엄마의 하루"의 `mam-server` (싱가포르). 자료는 `/data` 볼륨에 있다.
+주소는 `https://mam-server-production-3bc3b3b9.up.railway.app`이고, 연결된 브랜치의 `server/`가 바뀌면 자동으로 배포된다.
+
 ## 출시 빌드
 
 앱 ID는 `com.happybillkorea.mam`이다. **스토어에 한 번 올리면 바꿀 수 없다.**
 
 ```bash
 # 안드로이드: app/android/key.properties 에 storeFile, storePassword, keyAlias, keyPassword
-flutter build appbundle --flavor production -t lib/main_production.dart --dart-define=API_URL=https://서버주소
+flutter build appbundle --flavor production -t lib/main_production.dart --dart-define=API_URL=https://mam-server-production-3bc3b3b9.up.railway.app
 # 아이폰: 맥과 Xcode, Apple Developer 계정 필요
-flutter build ipa --flavor production -t lib/main_production.dart --dart-define=API_URL=https://서버주소
+flutter build ipa --flavor production -t lib/main_production.dart --dart-define=API_URL=https://mam-server-production-3bc3b3b9.up.railway.app
 ```
 
-스토어에 적을 주소: 개인정보 처리방침 `https://서버주소/privacy`, 계정 삭제 `https://서버주소/delete-account`
+스토어에 적을 주소: 개인정보 처리방침 `https://mam-server-production-3bc3b3b9.up.railway.app/privacy`, 계정 삭제 `https://mam-server-production-3bc3b3b9.up.railway.app/delete-account`
 
 ## 알아 둘 점
 
