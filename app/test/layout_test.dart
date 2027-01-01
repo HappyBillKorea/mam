@@ -101,7 +101,7 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _tap(WidgetTester tester, String text) async {
-  final f = find.text(text);
+  final f = _text(text);
   if (f.evaluate().isEmpty) await tester.scrollUntilVisible(f, 120, scrollable: find.byType(Scrollable).first);
   await tester.ensureVisible(f.first);
   await tester.pump();
@@ -117,6 +117,9 @@ Future<void> _scroll(WidgetTester tester) async {
   }
   await _settle(tester);
 }
+
+String _plain(Widget w) => w is Text ? (w.data ?? '').replaceAll('\u2060', '') : '';
+Finder _text(String t) => find.byWidgetPredicate((w) => w is Text && _plain(w) == t, description: t);
 
 void main() {
   setUpAll(() async {
@@ -161,9 +164,9 @@ void main() {
       clock = () => instantOf('2027-01-06', '12:50');
       await tester.pump(const Duration(seconds: 10));
       await _settle(tester);
-      expect(find.text('지금 할 시간이에요'), findsOneWidget);
+      expect(_text('지금 할 시간이에요'), findsOneWidget);
       await _tap(tester, '했어요');
-      expect(find.text('잘하셨어요!'), findsOneWidget);
+      expect(_text('잘하셨어요!'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 

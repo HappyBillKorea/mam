@@ -137,12 +137,12 @@ class _Calendar extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(
+                      child: WordText(
                         '$name, 안녕하세요',
-                        style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700),
+                        style: const TextStyle(color: C.ink, fontSize: 24, fontWeight: FontWeight.w700),
                       ),
                     ),
-                    const Icon(Icons.volume_up, color: Colors.white, size: 30),
+                    const Icon(Icons.volume_up, color: C.ink, size: 30),
                   ],
                 ),
               ),

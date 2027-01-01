@@ -69,18 +69,28 @@ class SpeakButton extends StatelessWidget {
 }
 
 class BigButton extends StatelessWidget {
-  const new(this.label, {required this.onTap, this.icon, this.color = C.primary, this.outlined = false, super.key});
+  const new(
+    this.label, {
+    required this.onTap,
+    this.icon,
+    this.color = C.primary,
+    this.outlined = false,
+    this.dim = true,
+    super.key,
+  });
   final String label;
   final VoidCallback? onTap;
   final IconData? icon;
   final Color color;
   final bool outlined;
+  final bool dim;
 
   @override
   Widget build(BuildContext context) {
     final fg = outlined ? C.ink : C.on(color);
     return TapCard(
       onTap: onTap,
+      dim: dim,
       color: outlined ? Colors.white : color,
       side: outlined ? const BorderSide(color: C.outline, width: 2) : null,
       child: ConstrainedBox(
@@ -125,7 +135,7 @@ class ScheduleCard extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         child: Row(
           children: [
-            Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.done : C.primary),
+            Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.done : C.accent),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -145,7 +155,7 @@ class ScheduleCard extends StatelessWidget {
                     sayTime(s.time),
                     style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.soft),
                   ),
-                  Text(s.title, style: const TextStyle(fontSize: 30, height: 1.25, fontWeight: FontWeight.w800)),
+                  WordText(s.title, style: const TextStyle(fontSize: 30, height: 1.25, fontWeight: FontWeight.w800)),
                   if (isDone)
                     Text(
                       '${sayMs(done!)}에 했어요',
@@ -246,4 +256,33 @@ class _PraisePageState extends State<PraisePage> {
       ),
     );
   }
+}
+
+/// 보여 줄 것이 없을 때. 까닭을 말하고 다음에 할 일을 하나 권한다.
+class EmptyNote extends StatelessWidget {
+  const EmptyNote({required this.icon, required this.text, super.key});
+  final IconData icon;
+  final String text;
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Container(
+            width: 120,
+            height: 120,
+            decoration: const BoxDecoration(color: C.accentSoft, shape: BoxShape.circle),
+            child: Icon(icon, size: 64, color: C.accent),
+          ),
+          const SizedBox(height: 20),
+          WordText(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 28, height: 1.45, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    ),
+  );
 }

@@ -241,7 +241,7 @@ class _AddPageState extends State<AddPage> {
             ),
             child: Column(
               children: [
-                Icon(iconOf(_icon), size: 84, color: C.primary),
+                Icon(iconOf(_icon), size: 84, color: C.accent),
                 const SizedBox(height: 10),
                 Text(
                   _title,
@@ -296,7 +296,7 @@ class _Tile extends StatelessWidget {
     onPressed: onTap,
     child: Column(
       children: [
-        if (icon != null) Icon(icon, size: 46, color: C.primary),
+        if (icon != null) Icon(icon, size: 46, color: C.accent),
         Text(
           label,
           textAlign: TextAlign.center,

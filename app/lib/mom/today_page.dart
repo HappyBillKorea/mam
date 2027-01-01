@@ -6,6 +6,7 @@ import 'package:mam/core/api.dart';
 import 'package:mam/core/models.dart';
 import 'package:mam/core/theme.dart';
 import 'package:mam/core/time.dart';
+import 'package:mam/mom/games_page.dart';
 import 'package:mam/mom/mom_cubit.dart';
 import 'package:mam/mom/mom_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,10 +19,21 @@ class TodayPage extends StatelessWidget {
     final st = context.watch<MomCubit>().state;
     final list = st.today;
     final day = dateKey(nowKst());
+    if (list.isEmpty) {
+      return MomPage(
+        speak: '오늘은 정해진 일이 없어요. 놀이를 해 볼까요?',
+        bottom: BigButton(
+          '놀이하러 가기',
+          icon: Icons.extension,
+          color: C.menuGames,
+          onTap: () =>
+              Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const GamesPage())),
+        ),
+        child: const EmptyNote(icon: Icons.event_available, text: '오늘은 정해진 일이 없어요.\n놀이를 해 볼까요?'),
+      );
+    }
     return MomPage(
-      speak: list.isEmpty
-          ? '오늘은 정해진 일이 없어요.'
-          : '오늘 할 일이에요. ${list.map((s) => '${sayTime(s.time)}, ${s.title}').join('. ')}.',
+      speak: '오늘 할 일이에요. ${list.map((s) => '${sayTime(s.time)}, ${s.title}').join('. ')}.',
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -31,15 +43,6 @@ class TodayPage extends StatelessWidget {
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500, color: C.soft),
           ),
           const SizedBox(height: 14),
-          if (list.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
-              child: Text(
-                '오늘은 정해진 일이 없어요',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
-              ),
-            ),
           for (final s in list)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -164,7 +167,7 @@ class ScheduleFace extends StatelessWidget {
         child: Icon(
           done != null ? Icons.check_circle : iconOf(s.icon),
           size: 96,
-          color: done != null ? C.done : C.primary,
+          color: done != null ? C.done : C.accent,
         ),
       ),
       const SizedBox(height: 18),
@@ -172,7 +175,7 @@ class ScheduleFace extends StatelessWidget {
         sayTime(s.time),
         style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w700, color: C.soft),
       ),
-      Text(
+      WordText(
         s.title,
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 44, height: 1.25, fontWeight: FontWeight.w800),
@@ -267,7 +270,7 @@ class _AlarmPageState extends State<AlarmPage> {
       return PopScope(
         canPop: false,
         child: Scaffold(
-          backgroundColor: done == null ? C.primarySoft : C.doneSoft,
+          backgroundColor: done == null ? C.accentSoft : C.doneSoft,
           body: SafeArea(
             child: Centered(
               child: Padding(

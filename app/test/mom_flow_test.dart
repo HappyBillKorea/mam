@@ -74,14 +74,18 @@ Future<void> start(WidgetTester tester, FakeServer server) async {
 }
 
 Future<void> tap(WidgetTester tester, String text) async {
-  await tester.ensureVisible(find.text(text).first);
-  await tester.tap(find.text(text).first);
+  await tester.ensureVisible(_text(text).first);
+  await tester.tap(_text(text).first);
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
 }
 
 /// 주기 타이머를 정리한다.
 Future<void> finish(WidgetTester tester) => tester.pumpWidget(const SizedBox());
+
+String _plain(Widget w) => w is Text ? (w.data ?? '').replaceAll('\u2060', '') : '';
+Finder _text(String t) => find.byWidgetPredicate((w) => w is Text && _plain(w) == t, description: t);
+Finder _containing(String t) => find.byWidgetPredicate((w) => _plain(w).contains(t), description: t);
 
 void main() {
   tearDown(() => clock = DateTime.now);
@@ -92,10 +96,10 @@ void main() {
     await start(tester, server);
     await tap(tester, '아침약');
     await tap(tester, '했어요');
-    expect(find.text('잘하셨어요!'), findsOneWidget);
+    expect(_text('잘하셨어요!'), findsOneWidget);
     expect(server.types(), containsAllInOrder(['open', 'seen', 'done']));
     await tap(tester, '좋아요');
-    expect(find.text('오늘 할 일을 다 했어요'), findsOneWidget);
+    expect(_text('오늘 할 일을 다 했어요'), findsOneWidget);
     await finish(tester);
   });
 
@@ -103,14 +107,14 @@ void main() {
     clock = () => instantOf('2027-01-04', '12:00');
     final server = FakeServer({'아침약': '08:00', '저녁약': '20:00'});
     await start(tester, server);
-    expect(find.text('아침약'), findsNothing);
+    expect(_text('아침약'), findsNothing);
     await tap(tester, '저녁약');
-    expect(find.text('했어요'), findsNothing);
-    expect(find.textContaining('아직 시간이 아니에요'), findsOneWidget);
+    expect(_text('했어요'), findsNothing);
+    expect(_containing('아직 시간이 아니에요'), findsOneWidget);
     await tap(tester, '처음으로');
     await tap(tester, '오늘 할 일');
     await tap(tester, '아침약');
-    expect(find.textContaining('가족에게 물어보세요'), findsOneWidget);
+    expect(_containing('가족에게 물어보세요'), findsOneWidget);
     await finish(tester);
   });
 
@@ -134,7 +138,7 @@ void main() {
     clock = () => now;
     final server = FakeServer({'아침약': '08:00'});
     await start(tester, server);
-    expect(find.text('지금 할 시간이에요'), findsNothing);
+    expect(_text('지금 할 시간이에요'), findsNothing);
     Future<void> tick(String t) async {
       now = instantOf('2027-01-04', t);
       await tester.pump(const Duration(seconds: 10));
@@ -142,17 +146,17 @@ void main() {
     }
 
     await tick('08:00');
-    expect(find.text('지금 할 시간이에요'), findsOneWidget);
+    expect(_text('지금 할 시간이에요'), findsOneWidget);
     await tap(tester, '조금 이따 할게요');
     await tick('08:05');
-    expect(find.text('지금 할 시간이에요'), findsNothing);
+    expect(_text('지금 할 시간이에요'), findsNothing);
     await tick('08:10');
-    expect(find.text('지금 할 시간이에요'), findsOneWidget);
+    expect(_text('지금 할 시간이에요'), findsOneWidget);
     await tap(tester, '했어요');
-    expect(find.text('잘하셨어요!'), findsOneWidget);
+    expect(_text('잘하셨어요!'), findsOneWidget);
     await tap(tester, '좋아요');
     await tick('08:25');
-    expect(find.text('지금 할 시간이에요'), findsNothing);
+    expect(_text('지금 할 시간이에요'), findsNothing);
     expect(server.types().where((t) => t == 'seen'), hasLength(2));
     await finish(tester);
   });
@@ -175,7 +179,7 @@ void main() {
       await tap(tester, right);
       await tap(tester, '다음');
     }
-    expect(find.text('참 잘하셨어요!'), findsOneWidget);
+    expect(_text('참 잘하셨어요!'), findsOneWidget);
     final game = server.events.firstWhere((e) => e['type'] == 'game')['data'] as Json;
     expect(game['correct'], 4);
     expect(game['finished'], true);

@@ -151,16 +151,7 @@ class _PlayPageState extends State<PlayPage> {
     if (_questions.isEmpty) {
       return MomPage(
         bottom: BigButton('다른 놀이 하기', onTap: () => Navigator.of(context).pop()),
-        child: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(20),
-            child: Text(
-              '오늘은 정해진 일이 없어요',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
-            ),
-          ),
-        ),
+        child: const EmptyNote(icon: Icons.event_available, text: '오늘은 정해진 일이 없어요.\n다른 놀이를 해 봐요.'),
       );
     }
     if (_learning) {
@@ -180,7 +171,7 @@ class _PlayPageState extends State<PlayPage> {
               children: [
                 const Text(
                   '함께 기억해 봐요',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.primary),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.accent),
                 ),
                 const SizedBox(height: 18),
                 ScheduleFace(_learn[_learned]),
@@ -236,6 +227,7 @@ class _PlayPageState extends State<PlayPage> {
                         : iconOf(c.icon),
                     color: C.done,
                     outlined: !_solved,
+                    dim: false,
                     onTap: _solved || _out.contains(i) ? null : () => _choose(i),
                   ),
                 ),
@@ -295,7 +287,7 @@ class _Dots extends StatelessWidget {
                     Container(
                       width: 30,
                       height: 30,
-                      decoration: BoxDecoration(color: i == 0 ? C.menuTasks : C.menuAdd, shape: BoxShape.circle),
+                      decoration: BoxDecoration(color: i == 0 ? C.flower : C.flowers[1], shape: BoxShape.circle),
                     ),
                 ],
               ),

@@ -54,7 +54,7 @@ class StartPage extends StatelessWidget {
                           height: 1.3,
                           fontWeight: FontWeight.w500,
                           letterSpacing: -1,
-                          color: C.primary,
+                          color: C.accent,
                         ),
                       ),
                       SizedBox(height: 14),
@@ -82,7 +82,7 @@ class StartPage extends StatelessWidget {
   );
 }
 
-/// 엄마와 딸 그림. CellCog로 만들었다.
+/// 앨범을 보는 엄마와 딸. CellCog로 만든 가상의 인물 사진이다.
 class _Hero extends StatelessWidget {
   const _Hero();
 
@@ -179,7 +179,7 @@ class _AccountPageState extends State<AccountPage> {
                 padding: const EdgeInsets.only(top: 16),
                 child: Semantics(
                   liveRegion: true,
-                  child: Text(
+                  child: WordText(
                     _error!,
                     style: const TextStyle(fontSize: 17, color: C.danger, fontWeight: FontWeight.w700),
                   ),
@@ -243,7 +243,7 @@ class _PairPageState extends State<PairPage> {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text(
+          const WordText(
             '보호자 앱의 설정에서 "연결번호 받기"를 누르고, 나온 숫자 6개를 넣어 주세요.',
             style: TextStyle(fontSize: 20, height: 1.5, fontWeight: FontWeight.w500),
           ),
@@ -263,7 +263,7 @@ class _PairPageState extends State<PairPage> {
           if (_error != null)
             Semantics(
               liveRegion: true,
-              child: Text(
+              child: WordText(
                 _error!,
                 style: const TextStyle(fontSize: 18, height: 1.4, color: C.danger, fontWeight: FontWeight.w700),
               ),
@@ -271,7 +271,7 @@ class _PairPageState extends State<PairPage> {
           const SizedBox(height: 16),
           BigButton('연결하기', color: C.done, onTap: _busy || _code.text.length != 6 ? null : () => unawaited(_submit())),
           const SizedBox(height: 20),
-          const Text(
+          const WordText(
             '연결하면 알림을 켤지 물어봐요. 일정 시간에 소리로 알려 드리려면 꼭 허용해 주세요.',
             style: TextStyle(fontSize: 17, height: 1.5, color: C.soft),
           ),

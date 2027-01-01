@@ -26,7 +26,7 @@ class _CareHomeState extends State<CareHome> {
     return Scaffold(
       appBar: AppBar(
         title: Text(switch (_tab) {
-          0 => '${info?.momName ?? '엄마'}의 오늘',
+          0 => '오늘',
           1 => '일정',
           2 => '추억 사진',
           3 => '지난 기록',
@@ -106,7 +106,7 @@ class _TodayTab extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
-            Text(sayDate(day.date), style: const TextStyle(fontSize: 18, color: C.soft)),
+            WordText('${info.momName} · ${sayDate(day.date)}', style: const TextStyle(fontSize: 18, color: C.soft)),
             if (info.devices == 0)
               _Banner(text: '아직 엄마 기기가 연결되지 않았어요.', action: '연결하러 가기', onTap: onSettings)
             else if (sync != null)

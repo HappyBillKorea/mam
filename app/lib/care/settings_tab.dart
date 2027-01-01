@@ -97,7 +97,7 @@ class _SettingsTabState extends State<SettingsTab> {
                       fontSize: 54,
                       letterSpacing: 4,
                       fontWeight: FontWeight.w800,
-                      color: C.primary,
+                      color: C.accent,
                     ),
                   ),
                 ),

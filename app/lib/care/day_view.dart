@@ -54,7 +54,7 @@ class DayView extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(color: C.primarySoft, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: C.accentSoft, borderRadius: BorderRadius.circular(16)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -170,13 +170,13 @@ class _Item extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(iconOf(s.icon), size: 34, color: C.primary),
+          Icon(iconOf(s.icon), size: 34, color: C.accent),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                WordText(
                   '${sayTime(s.time)}  ${s.title}',
                   style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
                 ),

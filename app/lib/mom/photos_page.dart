@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mam/app/app_cubit.dart';
 import 'package:mam/core/models.dart';
 import 'package:mam/core/theme.dart';
+import 'package:mam/mom/games_page.dart';
 import 'package:mam/mom/mom_cubit.dart';
 import 'package:mam/mom/mom_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -84,14 +85,16 @@ class _PhotosPageState extends State<PhotosPage> {
   @override
   Widget build(BuildContext context) {
     if (_photos.isEmpty) {
-      return const MomPage(
-        child: Center(
-          child: Text(
-            '아직 사진이 없어요.\n가족이 사진을 넣어 줄 거예요.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 28, height: 1.5, fontWeight: FontWeight.w700),
-          ),
+      return MomPage(
+        speak: '아직 사진이 없어요. 가족에게 사진을 넣어 달라고 해 보세요.',
+        bottom: BigButton(
+          '놀이하러 가기',
+          icon: Icons.extension,
+          color: C.menuGames,
+          onTap: () =>
+              Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const GamesPage())),
         ),
+        child: const EmptyNote(icon: Icons.photo_library, text: '아직 사진이 없어요.\n가족에게 사진을 넣어 달라고 해 보세요.'),
       );
     }
     final p = _photos[_i];
@@ -144,7 +147,7 @@ class _PhotosPageState extends State<PhotosPage> {
                   if (p.year.isNotEmpty)
                     Text(
                       p.year,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.primary),
+                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.accent),
                     ),
                   Text(
                     p.caption,
