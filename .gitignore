@@ -4,3 +4,4 @@ server/data/
 *.keystore
 key.properties
 .env
+.kotlin/
