@@ -132,10 +132,7 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
 
   @override
   Widget build(BuildContext context) {
-    Widget head(String t) => Padding(
-      padding: const EdgeInsets.only(top: 24, bottom: 8),
-      child: Text(t, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-    );
+    Widget head(String t) => Padding(padding: const EdgeInsets.only(top: 24, bottom: 8), child: Heading(t, size: 18));
     return Scaffold(
       appBar: AppBar(title: Text(widget.old == null ? '일정 넣기' : '일정 고치기')),
       body: Centered(
@@ -164,12 +161,12 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
                   ),
               ],
             ),
-            head('할 일'),
+            const SizedBox(height: 28),
             TextField(
               controller: _title,
               maxLength: 40,
               style: const TextStyle(fontSize: 19),
-              decoration: const InputDecoration(hintText: '예: 혈압약 먹기'),
+              decoration: const InputDecoration(labelText: '할 일', hintText: '예: 혈압약 먹기'),
             ),
             head('몇 시'),
             OutlinedButton.icon(
@@ -188,7 +185,6 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
             head('언제'),
             SegmentedButton<Repeat>(
               showSelectedIcon: false,
-              style: const ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(0, 52))),
               segments: const [
                 ButtonSegment(value: Repeat.daily, label: Text('매일')),
                 ButtonSegment(value: Repeat.weekly, label: Text('요일마다')),
@@ -229,13 +225,17 @@ class _ScheduleFormPageState extends State<ScheduleFormPage> {
                 icon: const Icon(Icons.calendar_month),
                 label: Text(sayDate(_date)),
               ),
-            head('엄마에게 보여 줄 말 (없어도 돼요)'),
+            const SizedBox(height: 28),
             TextField(
               controller: _note,
               maxLength: 200,
               maxLines: 2,
               style: const TextStyle(fontSize: 18),
-              decoration: const InputDecoration(hintText: '예: 식탁 위 하얀 약통, 물과 함께 드세요'),
+              decoration: const InputDecoration(
+                labelText: '엄마에게 보여 줄 말 (없어도 돼요)',
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+                hintText: '예: 식탁 위 하얀 약통, 물과 함께 드세요',
+              ),
             ),
             if (_error != null)
               Padding(

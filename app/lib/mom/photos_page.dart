@@ -64,6 +64,9 @@ class _PhotosPageState extends State<PhotosPage> {
 
   String _sayOf(Photo p) => '${p.year} ${p.caption}';
 
+  /// 글자를 크게 키워도 사진 자리가 남도록 설명 글씨의 확대를 제한한다.
+  Widget _caption(Widget child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: child);
+
   void _move(int d) {
     setState(() => _i = (_i + d) % _photos.length);
     _show();
@@ -117,26 +120,41 @@ class _PhotosPageState extends State<PhotosPage> {
                   final v = d.primaryVelocity ?? 0;
                   if (_photos.length > 1 && v.abs() > 200) _move(v < 0 ? 1 : -1);
                 },
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(10),
-                  color: Colors.white,
-                  child: FamilyPhoto(p, key: ValueKey(p.id)),
+                behavior: HitTestBehavior.opaque,
+                child: Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(color: C.line),
+                      borderRadius: BorderRadius.circular(6),
+                      boxShadow: const [BoxShadow(color: Color(0x2624201C), blurRadius: 18, offset: Offset(0, 6))],
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: FamilyPhoto(p, key: ValueKey(p.id)),
+                    ),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 12),
-            if (p.year.isNotEmpty)
-              Text(
-                p.year,
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.plum),
+            _caption(
+              Column(
+                children: [
+                  if (p.year.isNotEmpty)
+                    Text(
+                      p.year,
+                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.plum),
+                    ),
+                  Text(
+                    p.caption,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 30, height: 1.3, fontWeight: FontWeight.w800),
+                  ),
+                ],
               ),
-            Text(
-              p.caption,
-              textAlign: TextAlign.center,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 30, height: 1.3, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 4),
           ],

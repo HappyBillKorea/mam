@@ -73,7 +73,7 @@ class DayView extends StatelessWidget {
         const SizedBox(height: 14),
         for (final i in day.items) _Item(i, isToday: isToday),
         const SizedBox(height: 18),
-        const Text('시간별 기록', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+        const Heading('시간별 기록', size: 20),
         const SizedBox(height: 8),
         if (day.events.isEmpty) const Text('아직 기록이 없어요.', style: TextStyle(fontSize: 17, color: C.soft)),
         for (final e in day.events.reversed)

@@ -69,16 +69,22 @@ class _CareHomeState extends State<CareHome> {
                 ),
               ],
             ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.today), label: '오늘'),
-          NavigationDestination(icon: Icon(Icons.event_note), label: '일정'),
-          NavigationDestination(icon: Icon(Icons.photo_library), label: '사진'),
-          NavigationDestination(icon: Icon(Icons.history), label: '기록'),
-          NavigationDestination(icon: Icon(Icons.settings), label: '설정'),
-        ],
+      bottomNavigationBar: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: C.line)),
+        ),
+        child: NavigationBar(
+          selectedIndex: _tab,
+          onDestinationSelected: (i) => setState(() => _tab = i),
+          destinations: const [
+            NavigationDestination(icon: Icon(Icons.today), label: '오늘', tooltip: ''),
+            NavigationDestination(icon: Icon(Icons.event_note), label: '일정', tooltip: ''),
+            NavigationDestination(icon: Icon(Icons.photo_library), label: '사진', tooltip: ''),
+            NavigationDestination(icon: Icon(Icons.history), label: '기록', tooltip: ''),
+            NavigationDestination(icon: Icon(Icons.settings), label: '설정', tooltip: ''),
+          ],
+        ),
       ),
     );
   }
@@ -157,40 +163,39 @@ class _HistoryTab extends StatelessWidget {
         for (final d in st.week.reversed)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Material(
-              color: Colors.white,
-              shape: cardShape,
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DayPage(d.date))),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              sayDate(d.date),
-                              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
-                            ),
+            child: TapCard(
+              side: const BorderSide(color: C.line),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DayPage(d.date))),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            spacing: 12,
+                            children: [
+                              Text(sayDate(d.date), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                              Text(
+                                d.total == 0 ? '일정 없음' : '${d.total}개 중 ${d.done}개 했어요',
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700,
+                                  color: d.total > 0 && d.done == d.total ? C.green : C.ink,
+                                ),
+                              ),
+                            ],
                           ),
-                          Text(
-                            d.total == 0 ? '일정 없음' : '${d.total}개 중 ${d.done}개 했어요',
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              color: d.total > 0 && d.done == d.total ? C.green : C.ink,
-                            ),
-                          ),
-                          const Icon(Icons.chevron_right, color: C.soft),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text('앱 사용 ${d.opens}번 · 놀이 ${d.games}번', style: const TextStyle(fontSize: 16, color: C.soft)),
-                    ],
-                  ),
+                        ),
+                        const Icon(Icons.chevron_right, color: C.soft),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text('앱 사용 ${d.opens}번 · 놀이 ${d.games}번', style: const TextStyle(fontSize: 16, color: C.soft)),
+                  ],
                 ),
               ),
             ),
@@ -212,7 +217,7 @@ class _HistoryTab extends StatelessWidget {
           label: const Text('더 지난 날짜 보기'),
         ),
         const SizedBox(height: 28),
-        const Text('일정 기억하기 놀이 결과', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+        const Heading('일정 기억하기 놀이 결과', size: 20),
         const SizedBox(height: 4),
         const WordText(
           '최근 7일 동안 한 번에 맞힌 횟수예요. 위에 있을수록 어려워하신 일정이에요.',

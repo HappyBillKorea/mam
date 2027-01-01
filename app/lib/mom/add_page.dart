@@ -129,11 +129,7 @@ class _AddPageState extends State<AddPage> {
       child: ListView(
         key: ValueKey(_step),
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        children: [
-          Text(_question, style: const TextStyle(fontSize: 34, height: 1.3, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 16),
-          ..._body(),
-        ],
+        children: [Heading(_question, size: 36), const SizedBox(height: 16), ..._body()],
       ),
     ),
   );

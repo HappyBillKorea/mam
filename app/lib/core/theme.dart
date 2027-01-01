@@ -38,6 +38,12 @@ const scheduleIcons = <String, (IconData, String)>{
 };
 IconData iconOf(String? name) => (scheduleIcons[name] ?? scheduleIcons['etc']!).$1;
 
+/// 손가락으로 눌렀을 때는 빼고, 키보드로 옮겨 왔을 때만 자리를 표시한다.
+bool _keyboardFocus(Set<WidgetState> s) =>
+    s.contains(WidgetState.focused) &&
+    !s.contains(WidgetState.hovered) &&
+    FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+
 ThemeData buildTheme() {
   const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)));
   const button = TextStyle(fontFamily: 'Pretendard', fontSize: 18, fontWeight: FontWeight.w700);
@@ -64,17 +70,27 @@ ThemeData buildTheme() {
       titleTextStyle: TextStyle(fontFamily: 'Pretendard', fontSize: 22, fontWeight: FontWeight.w800, color: C.ink),
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(minimumSize: const Size(64, 54), textStyle: button, shape: shape),
+      style: FilledButton.styleFrom(minimumSize: const Size(64, 54), textStyle: button, shape: shape).copyWith(
+        side: WidgetStateProperty.resolveWith(
+          (s) => _keyboardFocus(s) ? const BorderSide(color: Color(0xFFF2C38F), width: 4) : null,
+        ),
+      ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(64, 54),
-        textStyle: button,
-        shape: shape,
-        foregroundColor: C.ink,
-        backgroundColor: Colors.white,
-        side: const BorderSide(color: Color(0xFF8C8172), width: 1.5),
-      ),
+      style:
+          OutlinedButton.styleFrom(
+            minimumSize: const Size(64, 54),
+            textStyle: button,
+            shape: shape,
+            foregroundColor: C.ink,
+            backgroundColor: Colors.white,
+          ).copyWith(
+            side: WidgetStateProperty.resolveWith(
+              (s) => _keyboardFocus(s)
+                  ? const BorderSide(color: C.accent, width: 4)
+                  : const BorderSide(color: Color(0xFF8C8172), width: 1.5),
+            ),
+          ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
@@ -88,7 +104,32 @@ ThemeData buildTheme() {
       fillColor: Colors.white,
       border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
     ),
-    navigationBarTheme: const NavigationBarThemeData(backgroundColor: C.ground),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: C.ground,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (s) => TextStyle(
+          fontFamily: 'Pretendard',
+          fontSize: 14,
+          color: s.contains(WidgetState.selected) ? C.ink : C.soft,
+          fontWeight: s.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w500,
+        ),
+      ),
+    ),
+    // 기본 회색 음영은 아이보리 위에서 때 묻은 것처럼 보여 구릿빛으로 바꾼다.
+    hoverColor: C.accent.withValues(alpha: 0.06),
+    focusColor: C.accent.withValues(alpha: 0.12),
+    splashColor: C.accent.withValues(alpha: 0.14),
+    highlightColor: C.accent.withValues(alpha: 0.08),
+    segmentedButtonTheme: const SegmentedButtonThemeData(
+      style: ButtonStyle(
+        padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 8, vertical: 16)),
+        textStyle: WidgetStatePropertyAll(
+          TextStyle(fontFamily: 'Pretendard', fontSize: 17, fontWeight: FontWeight.w700),
+        ),
+        shape: WidgetStatePropertyAll(shape),
+      ),
+    ),
+    dividerTheme: const DividerThemeData(color: C.line, space: 1, thickness: 1),
     chipTheme: const ChipThemeData(
       backgroundColor: Colors.white,
       side: BorderSide(color: C.line),
@@ -116,7 +157,7 @@ class PaperFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    if (media.size.width <= 900) return child;
+    if (media.size.width <= 760) return child;
     return ColoredBox(
       color: C.backdrop,
       child: Center(
@@ -136,9 +177,71 @@ class PaperFrame extends StatelessWidget {
   }
 }
 
+/// 눌러서 쓰는 카드와 큰 버튼의 바탕. 키보드로 옮겨 가면 굵은 테두리로 자리를 알려 준다.
+class TapCard extends StatefulWidget {
+  const TapCard({required this.onTap, required this.child, this.color = Colors.white, this.side, super.key});
+  final VoidCallback? onTap;
+  final Widget child;
+  final Color color;
+  final BorderSide? side;
+  @override
+  State<TapCard> createState() => _TapCardState();
+}
+
+class _TapCardState extends State<TapCard> {
+  bool _focused = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = widget.color.computeLuminance() < 0.3;
+    final ink = (dark ? Colors.white : C.accent).withValues(alpha: 0.14);
+    return Semantics(
+      button: true,
+      enabled: widget.onTap != null,
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: _focused ? Border.all(color: dark ? const Color(0xFFF2C38F) : C.accent, width: 5) : null,
+        ),
+        child: Material(
+          color: widget.color,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: widget.side ?? BorderSide.none),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: widget.onTap,
+            onFocusChange: (v) =>
+                setState(() => _focused = v && FocusManager.instance.highlightMode == FocusHighlightMode.traditional),
+            splashColor: ink,
+            highlightColor: ink,
+            hoverColor: ink.withValues(alpha: 0.07),
+            focusColor: Colors.transparent,
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 화면 제목과 묶음 제목. 화면 읽기 기능에서 제목으로 건너뛸 수 있다.
+class Heading extends StatelessWidget {
+  const Heading(this.text, {required this.size, super.key});
+  final String text;
+  final double size;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: WordText(
+      text,
+      style: TextStyle(fontSize: size, height: 1.3, fontWeight: FontWeight.w800, letterSpacing: -size * 0.02),
+    ),
+  );
+}
+
 /// 넓은 화면에서 글줄이 너무 길어지지 않게 가운데로 모은다.
 class Centered extends StatelessWidget {
-  const new({required this.child, this.width = 620, super.key});
+  const new({required this.child, this.width = 700, super.key});
   final Widget child;
   final double width;
   @override

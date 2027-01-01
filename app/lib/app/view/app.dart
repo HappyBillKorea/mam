@@ -28,7 +28,7 @@ class App extends StatelessWidget {
           supportedLocales: const [Locale('ko')],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           builder: (context, child) =>
-              MediaQuery.withClampedTextScaling(maxScaleFactor: 1.4, child: PaperFrame(child: child!)),
+              MediaQuery.withClampedTextScaling(maxScaleFactor: 2, child: PaperFrame(child: child!)),
           home: switch (state.role) {
             null => const StartPage(),
             Role.mom => const MomHome(),

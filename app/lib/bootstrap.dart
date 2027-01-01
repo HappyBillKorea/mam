@@ -14,7 +14,11 @@ Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   FlutterError.onError = (details) => log(details.exceptionAsString(), stackTrace: details.stack);
   if (apiUrl.isEmpty) throw StateError('API_URL 없이 빌드했습니다. README의 출시 빌드 방법을 보세요.');
-  unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]));
+  // 휴대폰은 손에서 화면이 돌아가면 혼란스러우므로 세로로 두고, 태블릿은 거치대에 맞게 돌아가게 둔다.
+  final view = WidgetsBinding.instance.platformDispatcher.views.first;
+  if (!view.physicalSize.isEmpty && view.physicalSize.shortestSide / view.devicePixelRatio < 600) {
+    unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]));
+  }
 
   final prefs = await SharedPreferences.getInstance();
   final store = SessionStore(prefs);

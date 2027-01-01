@@ -25,7 +25,7 @@ class TodayPage extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          const Text('오늘 할 일', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w800)),
+          const Heading('오늘 할 일', size: 36),
           Text(
             sayDate(day),
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500, color: C.soft),

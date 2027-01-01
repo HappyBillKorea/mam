@@ -134,7 +134,6 @@ class _SettingsTabState extends State<SettingsTab> {
             const SizedBox(height: 8),
             SegmentedButton<int>(
               showSelectedIcon: false,
-              style: const ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(0, 52))),
               segments: const [
                 ButtonSegment(value: 1, label: Text('쉬움')),
                 ButtonSegment(value: 2, label: Text('보통')),
@@ -196,11 +195,7 @@ class _Section extends StatelessWidget {
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-        const SizedBox(height: 12),
-        ...children,
-      ],
+      children: [Heading(title, size: 20), const SizedBox(height: 12), ...children],
     ),
   );
 }

@@ -25,20 +25,23 @@ class MomPage extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-              child: Row(
-                children: [
-                  OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(0, 60),
-                      textStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 22, fontWeight: FontWeight.w700),
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.25,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 60),
+                        textStyle: const TextStyle(fontFamily: 'Pretendard', fontSize: 22, fontWeight: FontWeight.w700),
+                      ),
+                      onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
+                      icon: const Icon(Icons.home, size: 30),
+                      label: const Text('처음으로'),
                     ),
-                    onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
-                    icon: const Icon(Icons.home, size: 30),
-                    label: const Text('처음으로'),
-                  ),
-                  const Spacer(),
-                  if (speak != null) SpeakButton(speak!),
-                ],
+                    if (speak != null) SpeakButton(speak!),
+                  ],
+                ),
               ),
             ),
             Expanded(child: child),
@@ -76,35 +79,26 @@ class BigButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = outlined ? C.ink : Colors.white;
-    return Semantics(
-      button: true,
-      child: Material(
-        color: outlined ? Colors.white : color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: outlined ? const BorderSide(color: Color(0xFF8C8172), width: 2) : BorderSide.none,
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 84, minWidth: double.infinity),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (icon != null) ...[Icon(icon, size: 38, color: fg), const SizedBox(width: 14)],
-                  Flexible(
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 28, height: 1.25, fontWeight: FontWeight.w800, color: fg),
-                    ),
-                  ),
-                ],
+    return TapCard(
+      onTap: onTap,
+      color: outlined ? Colors.white : color,
+      side: outlined ? const BorderSide(color: Color(0xFF8C8172), width: 2) : null,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 84, minWidth: double.infinity),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (icon != null) ...[Icon(icon, size: 38, color: fg), const SizedBox(width: 14)],
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 28, height: 1.25, fontWeight: FontWeight.w800, color: fg),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
@@ -123,46 +117,40 @@ class ScheduleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDone = done != null;
-    return Semantics(
-      button: true,
-      child: Material(
-        color: isDone ? C.greenSoft : Colors.white,
-        shape: cardShape,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Row(
-              children: [
-                Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.green : C.accent),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (label != null)
-                        Text(
-                          label!,
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.accent),
-                        ),
-                      Text(
-                        sayTime(s.time),
-                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.soft),
-                      ),
-                      Text(s.title, style: const TextStyle(fontSize: 30, height: 1.25, fontWeight: FontWeight.w800)),
-                      if (isDone)
-                        Text(
-                          '${sayMs(done!)}에 했어요',
-                          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: C.green),
-                        ),
-                    ],
+    return TapCard(
+      onTap: onTap,
+      color: isDone ? C.greenSoft : Colors.white,
+      side: const BorderSide(color: C.line),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          children: [
+            Icon(isDone ? Icons.check_circle : iconOf(s.icon), size: 52, color: isDone ? C.green : C.accent),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (label != null)
+                    Text(
+                      label!,
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: C.accent),
+                    ),
+                  Text(
+                    sayTime(s.time),
+                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: C.soft),
                   ),
-                ),
-                const Icon(Icons.chevron_right, size: 36, color: C.soft),
-              ],
+                  Text(s.title, style: const TextStyle(fontSize: 30, height: 1.25, fontWeight: FontWeight.w800)),
+                  if (isDone)
+                    Text(
+                      '${sayMs(done!)}에 했어요',
+                      style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: C.green),
+                    ),
+                ],
+              ),
             ),
-          ),
+            const Icon(Icons.chevron_right, size: 36, color: C.soft),
+          ],
         ),
       ),
     );

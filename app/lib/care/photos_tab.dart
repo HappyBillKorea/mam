@@ -73,11 +73,11 @@ class PhotosTab extends StatelessWidget {
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             sliver: SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 260,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 250,
+                mainAxisExtent: 190 + MediaQuery.textScalerOf(context).scale(66),
               ),
               itemCount: photos.length,
               itemBuilder: (context, i) {
@@ -92,22 +92,26 @@ class PhotosTab extends StatelessWidget {
                       Expanded(child: FamilyPhoto(p, fit: BoxFit.cover)),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(12, 4, 0, 4),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                [if (p.year.isNotEmpty) p.year, p.caption].join('\n'),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w700),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: MediaQuery.textScalerOf(context).scale(66)),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  WordText.join([if (p.year.isNotEmpty) p.year, p.caption].join('\n')),
+                                  semanticsLabel: '${p.year} ${p.caption}',
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w700),
+                                ),
                               ),
-                            ),
-                            IconButton(
-                              tooltip: '사진 지우기',
-                              onPressed: () => unawaited(_remove(context, p)),
-                              icon: const Icon(Icons.delete_outline),
-                            ),
-                          ],
+                              IconButton(
+                                tooltip: '사진 지우기',
+                                onPressed: () => unawaited(_remove(context, p)),
+                                icon: const Icon(Icons.delete_outline),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -185,9 +189,12 @@ class _PhotoFormPageState extends State<_PhotoFormPage> {
             decoration: const InputDecoration(labelText: '언제인가요? (없어도 돼요)', hintText: '예: 1985년 봄'),
           ),
           if (_error != null)
-            Text(
-              _error!,
-              style: const TextStyle(fontSize: 17, color: C.red, fontWeight: FontWeight.w700),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                _error!,
+                style: const TextStyle(fontSize: 17, color: C.red, fontWeight: FontWeight.w700),
+              ),
             ),
           const SizedBox(height: 16),
           FilledButton(onPressed: _busy ? null : () => unawaited(_save()), child: Text(_busy ? '올리고 있어요' : '저장')),

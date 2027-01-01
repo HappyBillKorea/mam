@@ -180,6 +180,7 @@ class _Calendar extends StatelessWidget {
                             style: TextStyle(fontSize: 40, height: 1.2, fontWeight: FontWeight.w800, color: color),
                           ),
                           FittedBox(
+                            fit: BoxFit.scaleDown,
                             child: Text(
                               time,
                               style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: C.soft),
@@ -229,31 +230,24 @@ class _Menu extends StatelessWidget {
       children: [
         for (final (label, icon, color, page) in items)
           SizedBox(
-            width: (box.maxWidth - 12) / 2,
-            child: Semantics(
-              button: true,
-              child: Material(
-                color: color,
-                borderRadius: BorderRadius.circular(20),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () => unawaited(go(context, page)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 6),
-                    child: Column(
-                      children: [
-                        Icon(icon, size: 52, color: Colors.white),
-                        const SizedBox(height: 8),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            label,
-                            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Colors.white),
-                          ),
-                        ),
-                      ],
+            width: MediaQuery.textScalerOf(context).scale(10) > 14 ? box.maxWidth : (box.maxWidth - 12) / 2,
+            child: TapCard(
+              color: color,
+              onTap: () => unawaited(go(context, page)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 6),
+                child: Column(
+                  children: [
+                    Icon(icon, size: 52, color: Colors.white),
+                    const SizedBox(height: 8),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Colors.white),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),

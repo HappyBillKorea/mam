@@ -27,7 +27,7 @@ class GamesPage extends StatelessWidget {
     child: ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        const Text('무슨 놀이를 할까요?', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800)),
+        const Heading('무슨 놀이를 할까요?', size: 36),
         const SizedBox(height: 16),
         for (final g in Game.values)
           Padding(
@@ -199,26 +199,23 @@ class _PlayPageState extends State<PlayPage> {
         children: [
           _Progress(_i + (_solved ? 1 : 0), _questions.length),
           const SizedBox(height: 14),
-          WordText(q.text, style: const TextStyle(fontSize: 34, height: 1.35, fontWeight: FontWeight.w800)),
+          Heading(q.text, size: 36),
           const SizedBox(height: 14),
           if (q.money.isNotEmpty) Money(q.money),
           if (q.dots.isNotEmpty) _Dots(q.dots),
-          SizedBox(
-            height: 48,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
             child: Align(
               alignment: Alignment.centerLeft,
               child: Semantics(
                 liveRegion: true,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    _solved
-                        ? '맞았어요! ${q.answer}'
-                        : _out.isNotEmpty
-                        ? '괜찮아요. 다시 골라 보세요.'
-                        : '',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: _solved ? C.green : C.amber),
-                  ),
+                child: WordText(
+                  _solved
+                      ? '맞았어요! ${q.answer}'
+                      : _out.isNotEmpty
+                      ? '괜찮아요. 다시 골라 보세요.'
+                      : '',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: _solved ? C.green : C.amber),
                 ),
               ),
             ),
@@ -228,7 +225,7 @@ class _PlayPageState extends State<PlayPage> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: AnimatedOpacity(
-                  duration: const Duration(milliseconds: 250),
+                  duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 250),
                   opacity: _out.contains(i) ? 0.3 : 1,
                   child: BigButton(
                     c.label,
