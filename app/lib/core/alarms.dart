@@ -47,6 +47,7 @@ class Alarms {
   Future<void> _queue = Future.value();
   bool _ready = false;
   String? _launch;
+  String? _synced;
 
   Stream<String> get taps => _taps.stream;
 
@@ -101,6 +102,10 @@ class Alarms {
   Future<void> _sync(List<PlannedAlarm> plan) async {
     if (!_ready) return;
     final exact = await _android?.canScheduleExactNotifications() ?? true;
+    final signature =
+        '$exact ${[for (final a in plan) '${a.at.millisecondsSinceEpoch}${a.title}${a.payload}'].join(',')}';
+    if (signature == _synced) return;
+    _synced = null; // 도중에 실패하면 다음번에 처음부터 다시 맞춘다.
     await _plugin.cancelAllPendingNotifications();
     for (final (i, a) in plan.indexed) {
       await _plugin.zonedSchedule(
@@ -125,5 +130,6 @@ class Alarms {
         ),
       );
     }
+    _synced = signature;
   }
 }
