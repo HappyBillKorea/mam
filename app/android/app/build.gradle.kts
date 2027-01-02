@@ -55,12 +55,12 @@ android {
         create("production") {
             dimension = "default"
             applicationIdSuffix = ""
-            manifestPlaceholders["appName"] = "엄마의 하루"
+            manifestPlaceholders["appName"] = "엄마의 기억"
         }
         create("development") {
             dimension = "default"
             applicationIdSuffix = ".dev"
-            manifestPlaceholders["appName"] = "[개발] 엄마의 하루"
+            manifestPlaceholders["appName"] = "[개발] 엄마의 기억"
         }
     }
 

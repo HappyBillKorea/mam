@@ -1,4 +1,4 @@
-# 엄마의 하루
+# 엄마의 기억
 
 기억이 어려운 엄마가 그날의 일정을 놀이처럼 익히고, 가족이 함께 챙기는 안드로이드·아이폰 앱.
 
@@ -42,7 +42,7 @@ cd app && flutter analyze && very_good test
 
 ## 운영 서버
 
-Railway 프로젝트 "엄마의 하루"의 `mam-server` (싱가포르). 자료는 `/data` 볼륨에 있다.
+Railway 프로젝트 "엄마의 하루"(예전 이름)의 `mam-server` (싱가포르). 자료는 `/data` 볼륨에 있다.
 주소는 `https://mam-server-production-3bc3b3b9.up.railway.app`이고, 연결된 브랜치의 `server/`가 바뀌면 자동으로 배포된다.
 
 ## 웹 버전

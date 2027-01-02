@@ -10,7 +10,7 @@ test('웹 앱 파일만 내보내고 API와 섞이지 않는다', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'mam-')), dir = join(root, 'web');
   mkdirSync(join(dir, 'assets'), { recursive: true });
   writeFileSync(join(root, 'secret.txt'), 'secret');
-  writeFileSync(join(dir, 'index.html'), '<title>엄마의 하루</title>');
+  writeFileSync(join(dir, 'index.html'), '<title>엄마의 기억</title>');
   writeFileSync(join(dir, 'assets', 'a.js'), 'let a');
   const app = createApp({ dataDir: ':memory:', webDir: dir });
   await new Promise((r) => app.server.listen(0, r));
@@ -18,7 +18,7 @@ test('웹 앱 파일만 내보내고 API와 섞이지 않는다', async (t) => {
   t.after(() => { app.server.closeAllConnections(); app.server.close(); app.db.close(); rmSync(root, { recursive: true }); });
 
   const home = await fetch(base + '/');
-  assert.match(await home.text(), /엄마의 하루/);
+  assert.match(await home.text(), /엄마의 기억/);
   assert.match(home.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   const js = await fetch(base + '/assets/a.js');
   assert.equal(js.headers.get('content-encoding'), 'gzip');

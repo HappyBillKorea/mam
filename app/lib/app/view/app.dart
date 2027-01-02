@@ -21,7 +21,7 @@ class App extends StatelessWidget {
         final app = MaterialApp(
           // 역할이 바뀌면 열려 있던 화면을 모두 버리고 새로 시작한다.
           key: ValueKey(state.role),
-          title: '엄마의 하루',
+          title: '엄마의 기억',
           debugShowCheckedModeBanner: false,
           theme: buildTheme(),
           locale: const Locale('ko'),

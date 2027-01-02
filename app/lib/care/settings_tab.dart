@@ -166,7 +166,7 @@ class _SettingsTabState extends State<SettingsTab> {
             ),
           ]),
           TextButton(
-            onPressed: () => showLicensePage(context: context, applicationName: '엄마의 하루'),
+            onPressed: () => showLicensePage(context: context, applicationName: '엄마의 기억'),
             child: const Text('오픈소스 라이선스'),
           ),
           SelectableText(

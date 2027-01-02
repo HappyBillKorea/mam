@@ -34,7 +34,7 @@ class StartPage extends StatelessWidget {
                         spacing: 12,
                         children: [
                           Text(
-                            '엄마의 하루',
+                            '엄마의 기억',
                             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.8),
                           ),
                           Text('함께 챙기는 하루', style: TextStyle(fontSize: 15, color: C.soft)),
